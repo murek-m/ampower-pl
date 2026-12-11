@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ampower.pl/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://ampower.pl/smart-home-energy/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://ampower.pl/</loc></url>
+  <url><loc>https://ampower.pl/smart-home-energy/</loc></url>
+  <url><loc>https://ampower.pl/montaz-klimatyzacji/</loc></url>
+  <url><loc>https://ampower.pl/instalacje-elektryczne/</loc></url>
+  <url><loc>https://ampower.pl/montaz-kamer/</loc></url>
+  <url><loc>https://ampower.pl/montaz-alarmow/</loc></url>
 </urlset>
