@@ -42,9 +42,10 @@
 <meta property="og:title" content="Smart Home i integracja urządzeń | AmPower Głogów i Grębocice">
 <meta property="og:description" content="Połącz zgodne rolety, światła i ogrzewanie w jednej aplikacji. AmPower konfiguruje Smart Home na miejscu w Głogowie i Grębocicach lub zdalnie.">
 <meta name="theme-color" content="#181613">
-<link rel="stylesheet" href="./style.css?v=b375c368ae19e9a3">
-<script src="./menu.js?v=b375c368ae19e9a3"></script>
-<script type="module" src="./app.js?v=b375c368ae19e9a3"></script>
+<link rel="stylesheet" href="./style.css?v=1213">
+<link rel="stylesheet" href="/assets/navigation.css?v=1213">
+<script src="/assets/site-menu.js?v=1213"></script>
+<script type="module" src="./app.js?v=1213"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -127,13 +128,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="/#uslugi">Usługi</a>
-      <a href="/instalacje-elektryczne/">Elektryka</a>
-      <a href="/montaz-alarmow/">Alarmy</a>
-      <a href="/montaz-kamer/">Monitoring / kamery</a>
-      <a href="/smart-home-energy/" aria-current="page">Smart Home &amp; Energy</a>
-      <a href="/montaz-klimatyzacji/">Klimatyzacja</a>
-      <a href="/#nawadnianie">Nawadnianie</a>
+      <div class="nav-services">
+        <button type="button" class="service-trigger" aria-controls="service-options" aria-expanded="false">Usługi</button>
+        <div class="service-options" id="service-options">
+          <a href="/instalacje-elektryczne/">Elektryka</a>
+          <a href="/montaz-alarmow/">Alarmy</a>
+          <a href="/montaz-kamer/">Monitoring / kamery</a>
+          <a href="/smart-home-energy/" aria-current="page">Smart Home &amp; Energy</a>
+          <a href="/montaz-klimatyzacji/">Klimatyzacja</a>
+          <a href="/#nawadnianie">Nawadnianie</a>
+          <a href="/#uslugi">Wszystkie usługi</a>
+        </div>
+      </div>
       <a href="/#realizacje">Realizacje</a>
       <a href="/#kalkulator">Wycena</a>
       <a href="/#o-firmie">O firmie</a>
@@ -259,7 +265,7 @@
  <figure class="smart-panel">
   <h3>Twój dom w jednym panelu</h3>
   <a href="/assets/smart-home-panel.png" target="_blank" rel="noopener" aria-label="Powiększ zrzut przykładowego panelu Smart Home — otwiera się w nowej karcie">
-   <img src="/assets/smart-home-panel.png" width="1835" height="937" loading="lazy" decoding="async" alt="Przykładowy panel Smart Home: wspólny podgląd fotowoltaiki, baterii, pompy ciepła, klimatyzatorów, kamer, ogrodu i pozostałych urządzeń.">
+   <img src="/assets/smart-home-panel.png" srcset="/assets/panel-480.webp 480w, /assets/panel-800.webp 800w, /assets/panel-1280.webp 1280w, /assets/panel-1835.webp 1835w" sizes="(max-width: 1100px) 95vw, 1052px" width="1835" height="937" loading="lazy" decoding="async" alt="Przykładowy panel Smart Home: wspólny podgląd fotowoltaiki, baterii, pompy ciepła, klimatyzatorów, kamer, ogrodu i pozostałych urządzeń.">
   </a>
   <figcaption>Przykładowy panel Smart Home: energia, temperatura, kamery i ogród w jednym miejscu. Układ oraz dostępne funkcje dopasowujemy do urządzeń i potrzeb domowników. Kliknij zrzut, aby zobaczyć go w pełnym rozmiarze.</figcaption>
  </figure>
@@ -304,7 +310,7 @@
 </div></section>
 <section class="section" id="smart-wsparcie"><div class="wrap">
  <div class="section-head"><p class="eyebrow">Przekazanie i opieka</p><h2 class="display">Co po uruchomieniu?</h2><p>Omawiamy obsługę, dokumentujemy uzgodnione scenariusze oraz sposób ręcznego sterowania. Ustalamy zasady kopii konfiguracji i zgłaszania problemów.</p></div>
- <p>Możesz zapytać o dodatkową opiekę obejmującą uzgodnione przeglądy, aktualizacje i pomoc zdalną. Zakres, limit pracy i warunki obsługi ustalamy przed zamówieniem. Nowe funkcje, sprzęt i wizyty mogą wymagać osobnej wyceny. Opcjonalna opieka nie zastępuje odpowiedzialności za wykonane wdrożenie ani ustawowych praw klienta.</p>
+ <p>Możesz zapytać o dodatkową opiekę obejmującą uzgodnione przeglądy, aktualizacje i pomoc zdalną. Zakres, limit pracy i warunki obsługi ustalamy przed zamówieniem. Nowe funkcje, sprzęt i wizyty mogą wymagać osobnej wyceny. Opcjonalna opieka nie zastępuje odpowiedzialności za wykonane wdrożenie ani ustawowych praw klienta. <a href="#cennik">Sprawdź ceny pomocy zdalnej i opieki</a>.</p>
  <div class="actions"><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Zapytaj o wsparcie</a></div>
 </div></section>
 <section class="section" id="cennik"><div class="wrap">

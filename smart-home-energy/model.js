@@ -135,7 +135,6 @@ export function buildInquiry(raw) {
   };
 }
 
-const unknown = value => value || 'Ustalimy podczas rozmowy';
 export function inquiryText(inquiry) {
   const lines = ['Dzień dobry, proszę o omówienie możliwości i indywidualną wycenę Smart Home & Energy.', '', 'Wybrane integracje:'];
   for (const entry of inquiry.categories) {
@@ -143,10 +142,13 @@ export function inquiryText(inquiry) {
     lines.push(`\n${entry.label}:`);
     for (const f of fieldsFor(c, entry.answers, inquiry.categories.map(item => item.id))) {
       const value = entry.answers[f.key];
-      lines.push(`- ${f.label}: ${f.options ? unknown(f.options[value]) : unknown(value)}${f.type === 'count' && value !== null ? ` (${f.unit})` : ''}`);
+      if (value == null || (f.options && value === UNKNOWN && f.key !== 'quoteDevice')) continue;
+      lines.push(`- ${f.label}: ${f.options ? f.options[value] : value}${f.type === 'count' && value !== null ? ` (${f.unit})` : ''}`);
     }
   }
-  lines.push('', 'Cele: ' + inquiry.goals.map(id => GOALS[id]).join(' '), 'Realizacja: ' + DELIVERY[inquiry.delivery], 'Dostęp do sterowania: ' + ACCESS[inquiry.access], 'Centrala Smart Home: ' + HOST[inquiry.host]);
+  lines.push('', 'Cele: ' + inquiry.goals.map(id => GOALS[id]).join(' '), 'Realizacja: ' + DELIVERY[inquiry.delivery]);
+  if (inquiry.access !== UNKNOWN) lines.push('Dostęp do sterowania: ' + ACCESS[inquiry.access]);
+  if (inquiry.host !== UNKNOWN) lines.push('Centrala Smart Home: ' + HOST[inquiry.host]);
   if (inquiry.hostModel) lines.push('Model centrali Smart Home: ' + inquiry.hostModel);
   if (inquiry.locality) lines.push('Miejscowość: ' + inquiry.locality);
   if (inquiry.remoteReady) lines.push('Ethernet i osoba na miejscu: ' + YES_NO[inquiry.remoteReady]);

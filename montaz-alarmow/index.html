@@ -39,8 +39,9 @@
 <link rel="preload" href="/assets/fonts/1051971168a34fbc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/056e4e2459f57a00.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ae1d854fefa1167a.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<script defer src="/assets/site-menu.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v=1213">
+<link rel="stylesheet" href="/assets/navigation.css?v=1213">
+<script src="/assets/site-menu.js?v=1213"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,7 +85,6 @@
 </script>
 <link rel="stylesheet" href="/assets/consent.css?v=b375c368ae19e9a3">
 <script defer src="/assets/consent.js?v=b375c368ae19e9a3"></script>
-<noscript><style>@media(max-width:1200px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding-block:16px}.nav-links{display:flex;position:static;order:4;width:100%;padding:0;background:transparent;border:0}.nav-toggle{display:none!important}}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#top">Przejdź do treści</a>
@@ -96,19 +96,6 @@
       </span>
       <span class="brand-name">AM<span>POWER</span></span>
     </a>
-    <div class="nav-links" id="nav-links">
-      <a href="/#uslugi">Usługi</a>
-      <a href="/instalacje-elektryczne/">Elektryka</a>
-      <a href="/montaz-alarmow/" aria-current="page">Alarmy</a>
-      <a href="/montaz-kamer/">Monitoring / kamery</a>
-      <a href="/smart-home-energy/">Smart Home &amp; Energy</a>
-      <a href="/montaz-klimatyzacji/">Klimatyzacja</a>
-      <a href="/#nawadnianie">Nawadnianie</a>
-      <a href="/#realizacje">Realizacje</a>
-      <a href="/#kalkulator">Wycena</a>
-      <a href="/#o-firmie">O firmie</a>
-      <a href="/#kontakt">Kontakt</a>
-    </div>
     <a class="btn btn-volt mono nav-phone" href="tel:+48785668797" aria-label="Zadzwoń: 785 668 797">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
       <span class="nav-phone-text">785 668 797</span>
@@ -116,6 +103,24 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Otwórz menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>
+    <div class="nav-links" id="nav-links">
+      <div class="nav-services">
+        <button type="button" class="service-trigger" aria-controls="service-options" aria-expanded="false">Usługi</button>
+        <div class="service-options" id="service-options">
+          <a href="/instalacje-elektryczne/">Elektryka</a>
+          <a href="/montaz-alarmow/" aria-current="page">Alarmy</a>
+          <a href="/montaz-kamer/">Monitoring / kamery</a>
+          <a href="/smart-home-energy/">Smart Home &amp; Energy</a>
+          <a href="/montaz-klimatyzacji/">Klimatyzacja</a>
+          <a href="/#nawadnianie">Nawadnianie</a>
+          <a href="/#uslugi">Wszystkie usługi</a>
+        </div>
+      </div>
+      <a href="/#realizacje">Realizacje</a>
+      <a href="/#kalkulator">Wycena</a>
+      <a href="/#o-firmie">O firmie</a>
+      <a href="/#kontakt">Kontakt</a>
+    </div>
   </nav>
 </header>
 <main id="top" class="ac-offer" tabindex="-1">
