@@ -725,10 +725,27 @@ footer {
   .card-wide .card-photo img { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
 }
 
-#elektryka, #alarmy, #monitoring { scroll-margin-top: 100px; }
+/* Wideodomofony */
+.intercom-photos {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.intercom-photos a { position: relative; }
+.intercom-photos a:first-child { grid-row: span 2; }
+.intercom-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intercom-photos a:focus-visible { outline: 4px solid var(--volt); outline-offset: -4px; z-index: 1; }
+.intercom .btn { align-self: flex-start; }
+@media (max-width: 800px) {
+  .intercom { grid-template-columns: minmax(0, 1fr); }
+  .intercom-photos { width: 100%; aspect-ratio: 1.45; }
+}
+
+#elektryka, #alarmy, #monitoring, #wideodomofony { scroll-margin-top: 100px; }
 .foot { flex-wrap: wrap; }
 
-.services .card-body { display:contents; }
+.services .card:not(.card-wide) .card-body { display:contents; }
 .services .card-body > p { color:var(--muted); font-size:.95rem; }
 .service-link { color:var(--ink); font-weight:600; text-underline-offset:4px; margin-top:auto; min-height:44px; display:inline-flex; align-items:center; gap:.6rem; }
 .card-photo img { height:auto; }
@@ -842,6 +859,7 @@ h1,h2,h3,p,li,dt,dd { overflow-wrap:anywhere; }
 .service-shortcuts a { display:flex; align-items:center; justify-content:center; min-height:46px; color:var(--ink); text-decoration:none; font-weight:600; border:1px solid #b5b1a7; padding:8px 18px; border-radius:8px; }
 .service-shortcuts a:hover, .service-shortcuts a:focus-visible { background:var(--volt); border-color:var(--volt); }
 @media(max-width:640px) {
+  .service-shortcuts a:last-child:nth-child(odd) { grid-column:1 / -1; }
   .service-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .service-shortcuts a { padding:8px 3px; font-size:.95rem; overflow-wrap:anywhere; }
   .home-intro .hero-ctas a { flex:1 1 100%; }
