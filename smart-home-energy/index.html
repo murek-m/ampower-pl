@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d6YtHWruTivQreMGLFfKf3F4WF3qRKq92GD7rJBHQZw=' 'sha256-XAAyogU0MbdvoPiWKwgtwnfDtmxbDAJj/Cw+LSCw3vI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d6YtHWruTivQreMGLFfKf3F4WF3qRKq92GD7rJBHQZw=' 'sha256-1lITI4ygrhyGnPjaE2tHumTIu+Lbbrz0puhdE4BXpTY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="ampower-frame-style">html.ampower-framed body>:not(#ampower-frame-notice){display:none!important}html.ampower-framed #ampower-frame-notice{display:block!important;box-sizing:border-box;max-width:42rem;margin:10vh auto;padding:24px;font:18px/1.5 system-ui,sans-serif;color:#181613;background:#fff}html.ampower-framed #ampower-frame-notice a{display:inline-block;padding:12px;color:#181613;background:#ffc400}html.ampower-framed #ampower-frame-notice a:focus-visible{outline:3px solid #005ea8;outline-offset:3px}</style>
 <script id="ampower-frame-guard">(() => {
@@ -28,8 +28,8 @@
 <link rel="preload" href="/smart-home-energy/fonts/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/smart-home-energy/fonts/ibm-plex-sans-4.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Home i integracja urządzeń | AmPower Głogów i Grębocice</title>
-<meta name="description" content="Połącz zgodne rolety, światła i ogrzewanie w jednej aplikacji. AmPower konfiguruje Smart Home na miejscu w Głogowie i Grębocicach lub zdalnie.">
+<title>Smart Home i automatyka domu – Głogów i Polkowice | AmPower</title>
+<meta name="description" content="Połącz zgodne rolety, oświetlenie i ogrzewanie w jednej aplikacji. Montaż Smart Home w Głogowie i Polkowicach lub konfiguracja zdalna. Sprawdź cennik.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ampower.pl/smart-home-energy/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -39,8 +39,8 @@
 <meta property="og:site_name" content="AMPOWER">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://ampower.pl/smart-home-energy/">
-<meta property="og:title" content="Smart Home i integracja urządzeń | AmPower Głogów i Grębocice">
-<meta property="og:description" content="Połącz zgodne rolety, światła i ogrzewanie w jednej aplikacji. AmPower konfiguruje Smart Home na miejscu w Głogowie i Grębocicach lub zdalnie.">
+<meta property="og:title" content="Smart Home i automatyka domu – Głogów i Polkowice | AmPower">
+<meta property="og:description" content="Połącz zgodne rolety, oświetlenie i ogrzewanie w jednej aplikacji. Montaż Smart Home w Głogowie i Polkowicach lub konfiguracja zdalna. Sprawdź cennik.">
 <meta name="theme-color" content="#181613">
 <link rel="stylesheet" href="./style.css?v=1213">
 <link rel="stylesheet" href="/assets/navigation.css?v=1213">
@@ -61,14 +61,22 @@
         "url": "https://ampower.pl/",
         "telephone": "+48785668797",
         "email": "kuba@ampower.pl",
-        "@id": "https://ampower.pl/#firma"
+        "@id": "https://ampower.pl/#firma",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Czerńczyce 1/2",
+          "postalCode": "59-150",
+          "addressLocality": "Grębocice",
+          "addressCountry": "PL"
+        }
       },
       "@id": "https://ampower.pl/smart-home-energy/#usluga",
       "areaServed": [
         "Głogów",
+        "Polkowice",
         "Grębocice"
       ],
-      "description": "Połącz zgodne rolety, światła i ogrzewanie w jednej aplikacji. AmPower konfiguruje Smart Home na miejscu w Głogowie i Grębocicach lub zdalnie."
+      "description": "Połącz zgodne rolety, oświetlenie i ogrzewanie w jednej aplikacji. Montaż Smart Home w Głogowie i Polkowicach lub konfiguracja zdalna. Sprawdź cennik."
     },
     {
       "@type": "BreadcrumbList",
@@ -92,7 +100,7 @@
       "@type": "WebPage",
       "@id": "https://ampower.pl/smart-home-energy/#webpage",
       "url": "https://ampower.pl/smart-home-energy/",
-      "name": "AMPOWER Smart Home — inteligentny dom i energia",
+      "name": "Smart Home i automatyka domu – Głogów i Polkowice | AmPower",
       "inLanguage": "pl-PL",
       "isPartOf": {
         "@id": "https://ampower.pl/#website"
@@ -134,10 +142,10 @@
           <a href="/instalacje-elektryczne/">Elektryka</a>
           <a href="/montaz-alarmow/">Alarmy</a>
           <a href="/montaz-kamer/">Monitoring / kamery</a>
-          <a href="/#wideodomofony">Wideodomofony</a>
+          <a href="/montaz-wideodomofonow/">Wideodomofony</a>
           <a href="/smart-home-energy/" aria-current="page">Smart Home &amp; Energy</a>
           <a href="/montaz-klimatyzacji/">Klimatyzacja</a>
-          <a href="/#nawadnianie">Nawadnianie</a>
+          <a href="/nawadnianie-ogrodow/">Nawadnianie</a>
           <a href="/#uslugi">Wszystkie usługi</a>
         </div>
       </div>
@@ -151,11 +159,11 @@
 <main id="top" tabindex="-1">
 <section class="hero"><div class="wrap">
  <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / Smart Home &amp; Energy</nav>
- <p class="eyebrow">Twój dom, Twój zakres</p>
+ <p class="eyebrow">Głogów · Polkowice · Grębocice</p>
  <h1>Smart Home &amp; Energy.<br><span>Twój dom w jednej aplikacji.</span></h1>
  <p class="lead">AMPOWER łączy zgodne rolety, światła, ogrzewanie i pomiary energii w jednym systemie inteligentnego domu. Sprawdzimy Twoje urządzenia i dobierzemy funkcje do codziennych potrzeb.</p>
  <div class="actions"><a class="btn btn-volt" href="#konfigurator">Dobierz swój zakres</a><a class="btn btn-ghost" href="#oferta">Zobacz możliwości</a><a class="btn btn-ghost" href="#cennik">Zobacz cennik</a></div>
- <p class="help">Montaż Smart Home na Dolnym Śląsku lub konfiguracja zdalna po sprawdzeniu urządzeń. Bez rejestracji; szczegóły techniczne ustalimy podczas rozmowy.</p>
+ <p class="help">Montaż na miejscu lub konfiguracja zdalna po sprawdzeniu urządzeń. Szczegóły ustalimy podczas rozmowy.</p>
 </div></section>
 <section class="section config-section" id="konfigurator"><div class="wrap">
  <div class="section-head"><p class="eyebrow">Twój zakres</p><h2>Co chcesz połączyć?</h2><p>Wybierz urządzenia i swój cel. Szczegóły techniczne są opcjonalne — jeśli czegoś nie wiesz, ustalimy to podczas rozmowy.</p></div>
@@ -302,7 +310,7 @@
 <section class="section" id="smart-realizacja"><div class="wrap">
  <div class="section-head"><p class="eyebrow">Sposób realizacji</p><h2 class="display">Na miejscu albo zdalnie — zależnie od instalacji</h2></div>
  <div class="grid two">
-  <article class="card"><h3>Montaż i konfiguracja na miejscu</h3><p>Sprawdzamy urządzenia oraz warunki instalacji. Moduły i prace elektryczne ujmujemy osobno w wycenie. Konfigurujemy uzgodnione integracje i sprawdzamy ich działanie.</p><p>Na montaż i konfigurację dojeżdżamy do Głogowa i Grębocic.</p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Zapytaj o realizację lokalną</a></article>
+  <article class="card"><h3>Montaż i konfiguracja na miejscu</h3><p>Sprawdzamy urządzenia oraz warunki instalacji. Moduły i prace elektryczne ujmujemy osobno w wycenie. Konfigurujemy uzgodnione integracje i sprawdzamy ich działanie.</p><p>Na montaż i konfigurację dojeżdżamy do Głogowa, Polkowic i Grębocic.</p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Zapytaj o realizację lokalną</a></article>
   <article class="card"><h3>Zestaw z konfiguracją zdalną</h3><p>Możemy przygotować centralę opartą na Home Assistant i uruchomić integracje podczas sesji zdalnej. Rozwiązanie przeznaczone jest dla zakwalifikowanych, działających urządzeń, które nie wymagają nowych prac przy instalacji 230 V.</p><p class="help">Potrzebne są odpowiednia sieć, internet na czas sesji i osoba na miejscu do podłączenia oraz parowania. Bezpieczny dostęp i ewentualne koszty usług zewnętrznych uzgadniamy osobno.</p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Sprawdź możliwość konfiguracji zdalnej</a></article>
  </div>
  <h3 style="margin-top:32px">Od zapytania do uruchomienia</h3>
