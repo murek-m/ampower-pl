@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d6YtHWruTivQreMGLFfKf3F4WF3qRKq92GD7rJBHQZw=' 'sha256-1lITI4ygrhyGnPjaE2tHumTIu+Lbbrz0puhdE4BXpTY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d6YtHWruTivQreMGLFfKf3F4WF3qRKq92GD7rJBHQZw=' 'sha256-1lITI4ygrhyGnPjaE2tHumTIu+Lbbrz0puhdE4BXpTY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://ampower-smart-zapytania.pages.dev; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="ampower-frame-style">html.ampower-framed body>:not(#ampower-frame-notice){display:none!important}html.ampower-framed #ampower-frame-notice{display:block!important;box-sizing:border-box;max-width:42rem;margin:10vh auto;padding:24px;font:18px/1.5 system-ui,sans-serif;color:#181613;background:#fff}html.ampower-framed #ampower-frame-notice a{display:inline-block;padding:12px;color:#181613;background:#ffc400}html.ampower-framed #ampower-frame-notice a:focus-visible{outline:3px solid #005ea8;outline-offset:3px}</style>
 <script id="ampower-frame-guard">(() => {
@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="./style.css?v=1213">
 <link rel="stylesheet" href="/assets/navigation.css?v=1213">
 <script src="/assets/site-menu.js?v=1213"></script>
-<script type="module" src="./app.js?v=1213"></script>
+<script type="module" src="./app.js?v=1216a"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -230,9 +230,9 @@
   </div>
   <p id="selection-status" class="sr-only" role="status" aria-live="polite"></p>
   <div class="contact-form">
-   <h3>Jak możemy się z Tobą skontaktować?</h3><p>Przygotuj wiadomość z wybranym zakresem. Wyślesz ją ze swojej poczty albo skopiujesz i przekażesz do AMPOWER.</p>
+   <h3>Jak możemy się z Tobą skontaktować?</h3><p>Wybierz, jak mamy odpowiedzieć na Twoje zapytanie.</p>
    <div class="field"><label for="name">Imię — opcjonalnie</label><input id="name" name="name" maxlength="80" autocomplete="given-name" aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p></div>
-   <fieldset id="channel" aria-describedby="channel-error"><legend>Jak mamy się skontaktować?</legend><p class="help">Do szkicu wpiszemy wybrany kanał kontaktu. Jego zmiana pokaże odpowiednie pole.</p><div class="choice-list">
+   <fieldset id="channel" aria-describedby="channel-error"><legend>Jak mamy się skontaktować?</legend><p class="help">Jeśli wolisz rozmowę, zaznacz „Telefon” i podaj numer.</p><div class="choice-list">
     <label class="choice" for="channel-email"><input type="radio" id="channel-email" name="channel" value="email" checked><span>E-mail</span></label>
     <label class="choice" for="channel-phone"><input type="radio" id="channel-phone" name="channel" value="phone"><span>Telefon</span></label>
    </div><p class="field-error" id="channel-error" hidden></p></fieldset>
@@ -241,11 +241,12 @@
    <div class="field"><label for="notes">Co jeszcze powinniśmy wiedzieć? — opcjonalnie</label><textarea id="notes" name="notes" maxlength="1000" aria-describedby="notes-help notes-error"></textarea><p class="help" id="notes-help">Do 1000 znaków. Nie podawaj haseł, tokenów, kodów alarmowych ani adresów dostępu do urządzeń. Dane potrzebne do konfiguracji ustalamy osobno.</p><p class="field-error" id="notes-error" hidden></p></div>
    <div class="spam-trap" aria-hidden="true"><label for="website">Pozostaw puste</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
    <label class="choice" for="dataNoticeAccepted"><input type="checkbox" id="dataNoticeAccepted" name="dataNoticeAccepted" aria-describedby="dataNoticeAccepted-error"><span>Zapoznałem/am się z <a href="#dane-zapytania">informacją o przetwarzaniu danych</a>.</span></label><p class="field-error" id="dataNoticeAccepted-error" hidden></p>
-   <div id="spam-challenge"></div>
-   <p class="note" id="inquiry-availability">Wybierz zakres i przygotuj wiadomość. Otworzysz ją w swojej aplikacji pocztowej lub skopiujesz cały tekst. Strona nie wysyła jej automatycznie.</p>
+
+   <p class="note" id="inquiry-availability">Jeśli wysyłka online jest niedostępna, wybierz „Przygotuj wiadomość” i wyślij szkic z własnej poczty na kuba@ampower.pl.</p>
    <div class="actions"><button class="btn btn-volt" type="submit" id="send-inquiry" hidden>Wyślij zapytanie</button><button class="btn btn-volt" type="button" id="preview-config">Przygotuj wiadomość</button><button class="btn btn-ghost" type="button" id="copy-config">Kopiuj konfigurację</button></div>
    <p class="privacy" id="submission-privacy">Dane pozostają w tej stronie do czasu wysłania wiadomości w Twojej aplikacji pocztowej. Samo przygotowanie lub skopiowanie tekstu niczego nie wysyła. <a href="/prywatnosc/">Prywatność i cookies</a>.</p>
-   <p class="status" id="action-status" role="status" aria-live="polite"></p>
+   <p class="status" id="action-status" tabindex="-1" role="status" aria-live="polite"></p>
+   <p class="status note" id="receipt" tabindex="-1" role="status" style="overflow-wrap:anywhere" hidden></p>
    <div id="draft-panel" tabindex="-1" hidden>
     <h3>Podgląd wiadomości</h3><p id="long-message" class="note" hidden>Pełna konfiguracja jest zbyt długa dla linku e-mail. Skopiuj poniższy tekst i wklej go do wiadomości na kuba@ampower.pl.</p>
     <div class="field"><label for="message-preview">Pełna treść zapytania — do skopiowania</label><textarea id="message-preview" readonly></textarea></div>
@@ -360,7 +361,7 @@
 <section class="section" id="dane-zapytania"><div class="wrap">
  <div class="section-head"><h2>Twoje dane i wiadomość</h2><p id="privacy-state">Konfigurator przygotowuje treść wiadomości. Ty decydujesz, kiedy i jak ją wyślesz.</p></div>
  <p>Administratorem danych otrzymanych w zapytaniu jest AmPower Jakub Babiej, Czerńczyce 1/2, 59-150 Grębocice. Kontakt: <a href="mailto:kuba@ampower.pl">kuba@ampower.pl</a>, tel. <a href="tel:+48785668797">785 668 797</a>. Dane wykorzystujemy do odpowiedzi i przygotowania oferty. Nie podawaj haseł ani kodów alarmowych.</p>
- <p id="privacy-provider">Wybory i dane kontaktowe pozostają w pamięci bieżącej strony. Nie zapisujemy ich w cookies, localStorage ani adresie URL i nie przekazujemy ich do statystyk odwiedzin. Odświeżenie strony usuwa przygotowany szkic.</p>
+ <p id="privacy-provider">Do chwili wysłania szkic pozostaje na tej stronie. Po kliknięciu „Wyślij zapytanie” Cloudflare zapisuje zgłoszenie w kolejce w UE, a Google przekazuje je na pocztę AMPOWER. Nie zapisujemy danych formularza w cookies, localStorage ani adresie URL i nie przekazujemy ich do statystyk odwiedzin. Odświeżenie strony usuwa przygotowany szkic.</p>
  <p>Informacje o obsłudze korespondencji, odbiorcach, okresach przechowywania i Twoich prawach znajdziesz w <a href="/prywatnosc/">polityce prywatności</a>. Przygotowana konfiguracja jest zapytaniem, a nie zatwierdzoną ofertą.</p>
 </div></section>
 <section class="section contact" id="kontakt"><div class="wrap">

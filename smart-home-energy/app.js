@@ -1,7 +1,7 @@
-import { INQUIRY_CONFIG } from './inquiry-config.js?v=b375c368ae19e9a3';
-import { sendInquiry, configureChallenge } from './inquiry-client.js?v=1213';
+import { INQUIRY_CONFIG } from './inquiry-config.js?v=1216a';
+import { sendInquiry, isAvailable } from './inquiry-client.js?v=1216a';
 import { CATEGORIES, DELIVERY, GOALS, PRICE_POLICY, PROJECT_FIELDS } from './data.js?v=b375c368ae19e9a3';
-import { buildInquiry, emailDraft, evaluate, fieldsFor, inquiryText, projectLines, validate, validateSubmission } from './model.js?v=1213';
+import { buildInquiry, emailDraft, evaluate, fieldsFor, inquiryText, projectLines, validate, validateSubmission } from './model.js?v=1216a';
 
 const $ = id => document.getElementById(id);
 const form = $('smart-form');
@@ -10,6 +10,9 @@ const fieldNodes = new Map();
 const previousControls = new Map();
 let preparedText = '';
 let submitted = false;
+let online = false;
+let checkingSubmission = false;
+let savedRevision = -1;
 let draftRevision = 0;
 
 function element(tag, text, props = {}) {
@@ -110,9 +113,9 @@ function syncPanels(raw) {
   showGroup('locality-group', true);
   showGroup('remote-group', raw.delivery === 'remote');
   showGroup('host-model-group', raw.host === 'owned');
-  showGroup('email-group', INQUIRY_CONFIG.enabled || raw.channel !== 'phone');
-  showGroup('phone-group', INQUIRY_CONFIG.enabled || raw.channel === 'phone');
-  const emailRequired = INQUIRY_CONFIG.enabled || raw.channel !== 'phone';
+  showGroup('email-group', online || raw.channel !== 'phone');
+  showGroup('phone-group', online || raw.channel === 'phone');
+  const emailRequired = online || raw.channel !== 'phone';
   $('email').required = emailRequired;
   $('phone').required = raw.channel === 'phone';
   document.querySelector('label[for="email"]').textContent = emailRequired ? 'Adres e-mail — wymagany' : 'Adres e-mail — opcjonalnie';
@@ -190,7 +193,9 @@ function update() {
   const raw = read();
   syncPanels(raw);
   renderSummary(raw);
-  if (submitted) renderErrors(validate(raw));
+  if (checkingSubmission) renderErrors(validateSubmission(raw));
+  else if (submitted) renderErrors(validate(raw));
+  if (savedRevision >= 0 && !sending) $('send-inquiry').disabled = false;
   if (preparedText) {
     preparedText = '';
     $('message-preview').value = '';
@@ -200,6 +205,7 @@ function update() {
   }
 }
 function prepare() {
+  checkingSubmission = false;
   submitted = true;
   const raw = read();
   const errors = validate(raw);
@@ -236,32 +242,53 @@ form.addEventListener('change', event => { if (event.target.matches('select,inpu
 let sending = false;
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!INQUIRY_CONFIG.enabled) { if (prepare()) $('draft-panel').focus(); return; }
-  if (sending) return;
+  if (!online) { if (prepare()) $('draft-panel').focus(); return; }
+  if (sending || savedRevision === draftRevision) return;
+  checkingSubmission = true;
   const raw = read();
   const errors = validateSubmission(raw);
   renderErrors(errors, true);
   if (errors.length) return;
+  const revision = draftRevision;
   sending = true;
+  $('preview-config').disabled = $('copy-config').disabled = true;
   $('send-inquiry').disabled = true;
   $('action-status').textContent = 'Przekazujemy zapytanie. Poczekaj na numer zgłoszenia.';
   try {
     const receipt = await sendInquiry(raw, INQUIRY_CONFIG);
-    $('action-status').textContent = `Przyjęto zapytanie. Numer: ${receipt.inquiryId}. Oferta zostanie przygotowana po sprawdzeniu konfiguracji i zatwierdzeniu przez właściciela AMPOWER.`;
-  } catch (error) { $('action-status').textContent = error.message; }
-  finally { sending = false; $('send-inquiry').disabled = false; }
+    savedRevision = revision;
+    checkingSubmission = submitted = false;
+    $('action-status').textContent = '';
+    const status = $('receipt');
+    status.textContent = 'Dziękujemy! Przyjęliśmy zapytanie nr ' + receipt.inquiryId +
+      '. Odezwiemy się po sprawdzeniu konfiguracji.' +
+      (revision !== draftRevision ? ' Zmiany wprowadzone podczas wysyłki nie zostały przesłane.' : '');
+    status.hidden = false;
+    status.focus();
+  } catch (error) {
+    $('action-status').textContent = error.message + ' Możesz też wybrać „Przygotuj wiadomość” i wysłać ją ze swojej poczty na kuba@ampower.pl.';
+    $('action-status').focus();
+  } finally {
+    sending = false;
+    $('send-inquiry').disabled = savedRevision === draftRevision;
+    $('preview-config').disabled = $('copy-config').disabled = false;
+  }
 });
 $('preview-config').addEventListener('click', () => { if (prepare()) $('draft-panel').focus(); });
-configureChallenge(INQUIRY_CONFIG, $('spam-challenge')).catch(() => { $('inquiry-availability').textContent = 'Ochrona formularza jest niedostępna. Spróbuj później lub zadzwoń.'; });
-$('send-inquiry').hidden = !INQUIRY_CONFIG.enabled;
-$('dataNoticeAccepted').closest('label').hidden = !INQUIRY_CONFIG.enabled;
-if (INQUIRY_CONFIG.enabled) {
-  $('inquiry-availability').textContent = 'Zapytanie prześlemy bez otwierania programu pocztowego. Po przyjęciu otrzymasz numer zgłoszenia.';
+$('dataNoticeAccepted').closest('label').hidden = true;
+isAvailable(INQUIRY_CONFIG).then(available => {
+  if (!available) return;
+  online = true;
+  $('send-inquiry').hidden = false;
+  $('dataNoticeAccepted').closest('label').hidden = false;
+  $('preview-config').className = 'btn btn-ghost';
+  $('inquiry-availability').textContent = 'Kliknij „Wyślij zapytanie”. Numer zgłoszenia pojawi się tutaj po zapisaniu danych. Jeśli wolisz użyć własnej poczty, wybierz „Przygotuj wiadomość”.';
   document.querySelector('label[for="name"]').textContent = 'Imię — wymagane';
   document.querySelector('label[for="locality"]').textContent = 'Miejscowość realizacji — wymagana';
-  $('submission-privacy').textContent = 'Dane przekażemy do AMPOWER po kliknięciu Wyślij zapytanie. Potwierdzenie oznacza zapis z numerem zgłoszenia, a nie wysłanie oferty.';
-  $('privacy-state').textContent = 'Formularz przekazuje dane do odbiornika zapytań. Podgląd i kopiowanie nie wysyłają danych.';
-}
+  $('submission-privacy').firstChild.textContent = 'Do AMPOWER trafią wybrane opcje, dane kontaktowe i uwagi. Podgląd i kopiowanie niczego nie wysyłają. ';
+  $('privacy-state').textContent = 'Zapytanie wysyłasz przyciskiem „Wyślij zapytanie” lub samodzielnie ze swojej poczty.';
+  syncPanels(read());
+});
 
 $('copy-config').addEventListener('click', async () => {
   if (!preparedText && !prepare()) return;

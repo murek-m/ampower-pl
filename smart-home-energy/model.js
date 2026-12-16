@@ -84,7 +84,7 @@ export function validate(raw) {
     }
   }
   if (raw.channel === 'email') {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(raw.email)) || clean(raw.email).length > 254) add('email', 'Sprawdź adres e-mail, np. dom@example.com.');
+    if (!/^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(clean(raw.email)) || clean(raw.email).length > 254) add('email', 'Sprawdź adres e-mail, np. dom@example.com.');
   } else if (raw.channel === 'phone') {
     const phone = clean(raw.phone);
     const digits = phone.replace(/[\s()\-+]/g, '');
