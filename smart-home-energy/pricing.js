@@ -9,7 +9,7 @@ export function estimate(selection, book, now = new Date()) {
   const fail = reason => { if (!reasons.includes(reason)) reasons.push(reason); };
   const individual = () => ({ status: selection.items?.length ? 'individual' : 'empty', price: null, priceListVersion: null, lines: [], reasons });
   if (!selection.items?.length) return individual();
-  if (!book.enabled || !book.version || Date.parse(book.validFrom) > +now || !(Date.parse(book.validUntil) > +now) || !book.rules) { fail('Cennik wymaga zatwierdzenia lub aktualizacji.'); return individual(); }
+  if (!book.enabled || !book.version || !(Date.parse(book.validFrom) <= +now) || !(Date.parse(book.validUntil) > +now) || !book.rules) { fail('Cennik wymaga zatwierdzenia lub aktualizacji.'); return individual(); }
   const rules = book.rules;
   if (!['local', 'remote'].includes(selection.delivery) || !['owned', 'needed'].includes(selection.host) || selection.infrastructure !== 'ready' || !['simple', 'complex'].includes(selection.complexity)) fail('Ustalimy sposób realizacji, centralę i warunki techniczne instalacji.');
   if (selection.delivery === 'remote' && selection.remoteReady !== 'yes') fail('Konfiguracja zdalna wymaga sprawnej sieci i osoby na miejscu.');
@@ -88,7 +88,10 @@ export function estimate(selection, book, now = new Date()) {
   if (hardware.size) service('materials', 1, 'hardware');
   if (hardware.size && selection.delivery === 'remote') service('shipping', 1, 'travel');
   if (selection.delivery === 'local') {
-    const zone = rules.travelZones[String(selection.locality || '').trim().toLocaleLowerCase('pl')];
+    const zones = rules.travelZones;
+    const locality = String(selection.locality || '').trim().toLocaleLowerCase('pl');
+    const zone = zones && typeof zones === 'object' && !Array.isArray(zones) && Object.hasOwn(zones, locality)
+      ? zones[locality] : null;
     if (!zone || !(Date.parse(zone.validUntil) > +now)) fail('Dojazd wycenimy po sprawdzeniu lokalizacji.');
     else add({ ...zone, id: 'travel', label: 'Dojazd', approvalStatus: 'approved' }, 1, 'travel', 'travel');
   }

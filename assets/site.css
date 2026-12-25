@@ -597,7 +597,8 @@ footer {
   padding: 1.3rem 1.35rem 1.4rem;
   border-top: 1px dashed var(--panel-line);
 }
-.calc-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.calc-body > .calc-hint { grid-column: 1 / -1; }
+.calc-field { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 0.4rem; }
 .calc-field label {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.7rem;
@@ -617,17 +618,19 @@ footer {
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
 }
+.calc-field select { min-width: 0; max-width: 100%; text-overflow: ellipsis; overflow: hidden; }
 .calc-field select:focus-visible,
 .calc-field input:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
 .calc-hint { font-size: 0.75rem; color: var(--panel-muted); }
 
 .calc-result {
+  overflow-wrap: anywhere;
   position: sticky;
   top: 92px;
   background: var(--panel-2);
   border: 1px solid var(--panel-line);
   border-radius: 12px;
-  padding: 1.6rem 1.5rem 1.5rem;
+  padding: 1.6rem min(1.5rem, 5vw) 1.5rem;
 }
 .calc-result-label {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
@@ -648,9 +651,9 @@ footer {
 }
 .calc-total-sub { font-size: 0.82rem; color: var(--panel-muted); }
 .calc-rows { margin: 1.3rem 0 0; padding: 1.1rem 0 0; border-top: 1px dashed var(--panel-line); display: flex; flex-direction: column; gap: 0.8rem; }
-.calc-row { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.88rem; align-items: baseline; }
-.calc-row dt { color: var(--panel-muted); }
-.calc-row dd { margin: 0; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.8rem; font-size: 0.88rem; align-items: baseline; }
+.calc-row dt { flex: 1 1 10em; color: var(--panel-muted); }
+.calc-row dd { margin: 0 0 0 auto; max-width: 100%; font-weight: 600; text-align: right; white-space: normal; font-variant-numeric: tabular-nums; }
 .calc-empty { font-size: 0.88rem; color: var(--panel-muted); }
 .calc-note {
   margin-top: 1.2rem;
@@ -873,3 +876,20 @@ h1,h2,h3,p,li,dt,dd { overflow-wrap:anywhere; }
 .calc noscript a, .feature-copy .quote-example a { color:var(--volt); }
 .feature-copy .quote-example { margin-top:1.25rem; padding-left:1rem; border-left:3px solid var(--volt); color:var(--panel-ink); }
 .quote-example a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
+
+@media(min-width:821px){.ac-hero h1.intercom-title{font-size:clamp(2rem,3.3vw,3rem)}}
+.service-shortcuts a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(forced-colors:active){:focus-visible,.service-shortcuts a:focus-visible{outline-color:Highlight}}
+
+/* Kontur odpowiada tłu sekcji, niezależnie od koloru przycisku. */
+@media (forced-colors: none) {
+  .section:not(.feature, .calc, .contact) :focus-visible,
+  .feature-water :focus-visible { outline-color: var(--ink); }
+  .intercom-photos a:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 3px solid var(--volt);
+    pointer-events: none;
+  }
+}

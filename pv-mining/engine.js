@@ -1,6 +1,6 @@
 // Shared calculation engine for both local prototypes. No DOM or network access.
 export const SATOSHIS = 100_000_000;
-export const ENGINE_VERSION = '2026-10-29.1';
+export const ENGINE_VERSION = '2026-12-17.1';
 
 // Missing keys retain API defaults; explicit empty input is a user decision, never a default.
 const requiredNumbers = ['importPrice','eligiblePrice','depositUse','depositFactor','btcPrice','difficulty','feesBtc','difficultyGrowth','btcGrowth','poolFee','firmwareFee','availability','quantity','extraWatts','startMinutes','startMargin','minRunMinutes','minOffMinutes','gridLimit','maintenance','emsWatts','lifetime','horizon','discount'];
@@ -11,6 +11,43 @@ export function requiredSettings(raw, imported=false) {
 }
 export function assumptionIssues(raw, imported=false) {
   const issues=[];
+  function check(key,value,min,max,label,whole=false) {
+    if (value==null || value==='') return;
+    if (!['number','string'].includes(typeof value) || !String(value).trim() || !Number.isFinite(+value) ||
+        +value<min || +value>max || (whole && !Number.isInteger(+value)))
+      issues.push({key,message:label+' — dozwolony zakres od '+min+' do '+max+(whole?' (liczby całkowite).':'.')});
+  }
+  const ranges = {
+    importPrice:[0,10],eligiblePrice:[0,10],depositUse:[0,100],depositFactor:[0,2],
+    btcPrice:[1,1e7],difficulty:[1,1e18],feesBtc:[0,50],difficultyGrowth:[-50,200],
+    btcGrowth:[-90,200],poolFee:[0,20],firmwareFee:[0,20],availability:[0,100],
+    quantity:[1,20],extraWatts:[0,2000],startMinutes:[0,60],startMargin:[0,3000],
+    minRunMinutes:[0,120],minOffMinutes:[0,120],gridLimit:[0,10],maintenance:[0,30000],
+    emsWatts:[0,200],lifetime:[1,10],horizon:[1,10],discount:[0,50],pvKwp:[0,100],
+    profileWeather:[10,150],capacity:[0,200],usableFraction:[1,100],reserve:[0,95],
+    chargeKw:[0,50],dischargeKw:[0,50],roundtrip:[10,100],wear:[0,5],exportPrice:[-5,10]
+  };
+  for(const key of requiredSettings(raw,imported))
+    check(key,raw[key],...ranges[key],key,['quantity','lifetime','horizon'].includes(key));
+  if(!imported){
+    for(const key of ['annualLoad','annualProduction','knownSurplus'])check(key,raw[key],0,100000,key);
+    if(Number.isFinite(+raw.pvKwp)&&!Number.isInteger(2*raw.pvKwp))
+      issues.push({key:'pvKwp',message:'Podaj moc w krokach co 0,5 kWp.'});
+  }
+  check('hashprice',raw.hashprice,0,1,'Hashprice');
+  check('budget',raw.budget,0,100000,'Budżet');
+  if(raw.battery==='new')check('batteryBudget',raw.batteryBudget,0,100000,'Budżet magazynu');
+  if(raw.costMode==='budget')check('infraBudget',raw.infraBudget,0,100000,'Budżet infrastruktury');
+  else for(const [key,value] of Object.entries(raw.costs||{})){
+    if((key==='meter'&&raw.meterExisting)||(key==='ems'&&raw.emsExisting))continue;
+    check('costs.'+key,value,0,100000,'Koszt infrastruktury');
+  }
+  for(const [id,value] of Object.entries(raw.devicePrices||{}))
+    check('devicePrices.'+id,value,0,100000,'Cena urządzenia '+id);
+  for(const [id,spec] of Object.entries(raw.deviceSpecs||{})) {
+    check('deviceSpecs.'+id+'.th',spec?.th,1,100000,'Hashrate '+id);
+    check('deviceSpecs.'+id+'.watts',spec?.watts,1,1000000,'Pobór mocy '+id);
+  }
   for(const key of requiredSettings(raw,imported)) {
     if(!Object.hasOwn(raw,key))continue;
     const value=raw[key];
@@ -96,7 +133,7 @@ export function parseCsv(text) {
       throw new Error(`Wiersz ${i+2}: nieistniejąca data kalendarzowa.`);
     const stamp = Date.parse(cells[0]);
     const nums = cells.slice(1).map(v=>/^(?:\d+\.?\d*|\d*\.\d+)$/.test(v) ? Number(v) : NaN);
-    if (!Number.isFinite(stamp) || nums.some(v=>!Number.isFinite(v)||v<0||v>100000)) throw new Error(`Wiersz ${i+2}: nieprawidłowy czas lub nieujemna wartość energii/mocy.`);
+    if (!Number.isFinite(stamp) || nums.some(v=>!Number.isFinite(v)||v<0||v>100000)) throw new Error(`Wiersz ${i+2}: sprawdź czas i wartości energii lub mocy. Dozwolone liczby od 0 do 100000 włącznie.`);
     return {stamp,pv:nums[0],load:nums[1]};
   });
   const interval = rows[1].stamp-rows[0].stamp;

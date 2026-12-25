@@ -1,4 +1,4 @@
-import {calculate,parseCsv} from './engine.js?v=601aa0b9428eb9ae';
+import {calculate,parseCsv} from './engine.js?v=1217b';
 let dataset,imported=null;
 self.onmessage=async({data})=>{
   try {

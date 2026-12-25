@@ -65,3 +65,5 @@
 body{overflow-wrap:anywhere}
 .balance-list>div,.compare-card dl>div{flex-wrap:wrap}
 .balance-list dd,.compare-card dd{max-width:100%;overflow-wrap:anywhere;white-space:normal;margin-left:auto}
+
+.snapshot-pill{white-space:normal;max-width:42rem;line-height:1.55}

@@ -1,7 +1,7 @@
-import { INQUIRY_CONFIG } from './inquiry-config.js?v=1216a';
-import { sendInquiry, isAvailable } from './inquiry-client.js?v=1216a';
-import { CATEGORIES, DELIVERY, GOALS, PRICE_POLICY, PROJECT_FIELDS } from './data.js?v=b375c368ae19e9a3';
-import { buildInquiry, emailDraft, evaluate, fieldsFor, inquiryText, projectLines, validate, validateSubmission } from './model.js?v=1216a';
+import { INQUIRY_CONFIG } from './inquiry-config.js?v=1217b';
+import { sendInquiry, isAvailable } from './inquiry-client.js?v=1220b';
+import { CATEGORIES, DELIVERY, GOALS, PRICE_POLICY, PROJECT_FIELDS } from './data.js?v=1217b';
+import { buildInquiry, emailDraft, evaluate, fieldsFor, inquiryText, projectLines, submissionData, validate, validateSubmission } from './model.js?v=1220b';
 
 const $ = id => document.getElementById(id);
 const form = $('smart-form');
@@ -10,9 +10,13 @@ const fieldNodes = new Map();
 const previousControls = new Map();
 let preparedText = '';
 let submitted = false;
+let uncertainAttempt = false;
+let retryWarning = '';
+const changedWarning = 'Nie udało się potwierdzić odbioru wcześniejszej wersji. Zapis mógł się udać. Zmiana danych może utworzyć nowe zgłoszenie. Ponów próbę z tymi samymi danymi w tej karcie, bez odświeżania strony.';
 let online = false;
 let checkingSubmission = false;
-let savedRevision = -1;
+// Last accepted submission stays in this page only. Draft revisions also track unsent edits.
+let accepted = null;
 let draftRevision = 0;
 
 function element(tag, text, props = {}) {
@@ -65,7 +69,7 @@ function makeField(category, f) {
     wrap.append(reset);
   }
   wrap.append(help, error);
-  fieldNodes.set(id, { wrap, input, label });
+  fieldNodes.set(id, { wrap, input, label, category: category.label });
   return wrap;
 }
 function setupPanels() {
@@ -88,6 +92,8 @@ function showGroup(id, visible) {
   group.hidden = !visible;
   for (const input of group.querySelectorAll('input, select, textarea, button')) input.disabled = !visible;
 }
+const contactHelp = element('p', '', { id: 'contact-help-mode', className: 'help' });
+$('email-group').before(contactHelp);
 function syncPanels(raw) {
   for (const c of CATEGORIES) {
     const active = raw.categories.includes(c.id);
@@ -116,6 +122,8 @@ function syncPanels(raw) {
   showGroup('email-group', online || raw.channel !== 'phone');
   showGroup('phone-group', online || raw.channel === 'phone');
   const emailRequired = online || raw.channel !== 'phone';
+  $('contact-help-mode').textContent = (online && raw.channel === 'phone' ? 'Do wysyłki ze strony potrzebujemy też adresu e-mail do odpowiedzi. ' : '') +
+    'Ręczny szkic zawiera tylko preferowany kontakt. Drugi możesz dopisać w swojej poczcie.';
   $('email').required = emailRequired;
   $('phone').required = raw.channel === 'phone';
   document.querySelector('label[for="email"]').textContent = emailRequired ? 'Adres e-mail — wymagany' : 'Adres e-mail — opcjonalnie';
@@ -175,7 +183,11 @@ function renderErrors(errors, focus = false) {
     if (target) target.setAttribute('aria-invalid', 'true');
     if (error) { error.textContent = message; error.hidden = false; }
     const li = element('li');
-    const link = element('button', message, { type: 'button', className: 'error-link' });
+    const device = fieldNodes.get(field);
+    const context = device ? device.category + ' — ' + device.label.textContent
+      : target?.closest('.common-details') ? target.labels?.[0]?.textContent : '';
+    const link = element('button', context ? context + ' — ' + message : message,
+      { type: 'button', className: 'error-link' });
     if(target)link.setAttribute('aria-controls',field);
     link.addEventListener('click', event => {
       event.preventDefault();
@@ -195,14 +207,20 @@ function update() {
   renderSummary(raw);
   if (checkingSubmission) renderErrors(validateSubmission(raw));
   else if (submitted) renderErrors(validate(raw));
-  if (savedRevision >= 0 && !sending) $('send-inquiry').disabled = false;
+  syncReceipt(raw);
   if (preparedText) {
-    preparedText = '';
-    $('message-preview').value = '';
-    $('draft-panel').hidden = true;
-    $('open-email').removeAttribute('href');
-    $('action-status').textContent = 'Zmieniono konfigurację. Przygotuj aktualną wiadomość.';
+    clearDraft();
+    if (!sending) $('action-status').textContent = uncertainAttempt ? changedWarning : 'Zmieniono konfigurację. Przygotuj aktualną wiadomość.';
   }
+  if (retryWarning && $('action-status').textContent === retryWarning) {
+    $('action-status').textContent = changedWarning;
+  }
+}
+function clearDraft() {
+  preparedText = '';
+  $('message-preview').value = '';
+  $('draft-panel').hidden = true;
+  $('open-email').removeAttribute('href');
 }
 function prepare() {
   checkingSubmission = false;
@@ -212,6 +230,9 @@ function prepare() {
   renderErrors(errors, true);
   if (errors.length) return false;
   preparedText = inquiryText(buildInquiry(raw));
+  if (uncertainAttempt && window.confirm('Wcześniejsza próba wysłania mogła się udać. Dodać do szkicu prośbę o sprawdzenie, czy to powtórzenie?')) {
+    preparedText += '\n\nWcześniejsza próba wysłania ze strony nie została potwierdzona. Proszę sprawdzić, czy to powtórzenie.';
+  }
   const draft = emailDraft(preparedText);
   $('message-preview').value = preparedText;
   $('draft-panel').hidden = false;
@@ -240,76 +261,172 @@ for (const [title, copy] of PRICE_POLICY.components) {
 form.addEventListener('input', update);
 form.addEventListener('change', event => { if (event.target.matches('select,input[type=checkbox],input[type=radio]')) update(); });
 let sending = false;
+// A later submission owns the status and the copy button until it finishes.
+let submissionSequence = 0;
+function matchesAccepted(raw) {
+  return accepted !== null && validateSubmission(raw).length === 0 &&
+    JSON.stringify(submissionData(raw)) === accepted.payload;
+}
+
+function syncReceipt(raw) {
+  const current = matchesAccepted(raw);
+  $('send-inquiry').disabled = sending || checkingReady || current;
+  if (!accepted) return;
+  const receipt = $('receipt');
+  const message = current
+    ? 'Dziękujemy! Przyjęliśmy zapytanie nr ' + accepted.id + '. Odezwiemy się po sprawdzeniu konfiguracji.'
+    : 'Poprzednia wersja zapytania ma numer ' + accepted.id + '. Obecne zmiany nie są potwierdzone.';
+  if (receipt.textContent !== message) receipt.textContent = message;
+  receipt.hidden = false;
+}
+
+// A delayed result must not interrupt typing or keyboard navigation.
+function canFocusResult(revision, initialFocus) {
+  return revision === draftRevision &&
+    (document.activeElement === document.body || document.activeElement === initialFocus);
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!online) { if (prepare()) $('draft-panel').focus(); return; }
-  if (sending || savedRevision === draftRevision) return;
+  if (sending || checkingReady) return;
   checkingSubmission = true;
   const raw = read();
   const errors = validateSubmission(raw);
   renderErrors(errors, true);
   if (errors.length) return;
+  const payload = JSON.stringify(submissionData(raw));
+  if (payload === accepted?.payload) {
+    syncReceipt(raw);
+    return;
+  }
   const revision = draftRevision;
+  const initialFocus = document.activeElement;
+  let unavailable = false;
+  submissionSequence++;
+  retryWarning = '';
+  // Prevent a parallel manual send. Restore the draft only on a definite rejection.
+  $('draft-panel').hidden = true;
   sending = true;
+  checkButton.hidden = true;
   $('preview-config').disabled = $('copy-config').disabled = true;
   $('send-inquiry').disabled = true;
   $('action-status').textContent = 'Przekazujemy zapytanie. Poczekaj na numer zgłoszenia.';
   try {
     const receipt = await sendInquiry(raw, INQUIRY_CONFIG);
-    savedRevision = revision;
-    checkingSubmission = submitted = false;
+    clearDraft();
+    uncertainAttempt = false;
+    accepted = { id: receipt.inquiryId, payload };
+    if (revision === draftRevision) checkingSubmission = submitted = false;
     $('action-status').textContent = '';
-    const status = $('receipt');
-    status.textContent = 'Dziękujemy! Przyjęliśmy zapytanie nr ' + receipt.inquiryId +
-      '. Odezwiemy się po sprawdzeniu konfiguracji.' +
-      (revision !== draftRevision ? ' Zmiany wprowadzone podczas wysyłki nie zostały przesłane.' : '');
-    status.hidden = false;
-    status.focus();
+    syncReceipt(read());
+    if (canFocusResult(revision, initialFocus)) $('receipt').focus();
   } catch (error) {
-    $('action-status').textContent = error.message + ' Możesz też wybrać „Przygotuj wiadomość” i wysłać ją ze swojej poczty na kuba@ampower.pl.';
-    $('action-status').focus();
+    unavailable = error.unavailable === true;
+    if (error.uncertain) {
+      clearDraft();
+      uncertainAttempt = true;
+      checkButton.hidden = false;
+    } else if (preparedText) {
+      $('draft-panel').hidden = false;
+    }
+    const message = error.uncertain && revision !== draftRevision ? changedWarning : error.message;
+    $('action-status').textContent = message + ' Możesz też wybrać „Przygotuj wiadomość” i wysłać ją ze swojej poczty na kuba@ampower.pl.';
+    if (error.uncertain && revision === draftRevision) retryWarning = $('action-status').textContent;
+    if (unavailable) unavailableMessage = $('action-status').textContent;
+    if (canFocusResult(revision, initialFocus) || (unavailable && notice.contains(document.activeElement))) $('action-status').focus();
   } finally {
     sending = false;
-    $('send-inquiry').disabled = savedRevision === draftRevision;
+    if (unavailable) applyAvailability(false);
+    syncReceipt(read());
     $('preview-config').disabled = $('copy-config').disabled = false;
   }
 });
 $('preview-config').addEventListener('click', () => { if (prepare()) $('draft-panel').focus(); });
-$('dataNoticeAccepted').closest('label').hidden = true;
-isAvailable(INQUIRY_CONFIG).then(available => {
-  if (!available) return;
-  online = true;
-  $('send-inquiry').hidden = false;
-  $('dataNoticeAccepted').closest('label').hidden = false;
-  $('preview-config').className = 'btn btn-ghost';
-  $('inquiry-availability').textContent = 'Kliknij „Wyślij zapytanie”. Numer zgłoszenia pojawi się tutaj po zapisaniu danych. Jeśli wolisz użyć własnej poczty, wybierz „Przygotuj wiadomość”.';
-  document.querySelector('label[for="name"]').textContent = 'Imię — wymagane';
-  document.querySelector('label[for="locality"]').textContent = 'Miejscowość realizacji — wymagana';
-  $('submission-privacy').firstChild.textContent = 'Do AMPOWER trafią wybrane opcje, dane kontaktowe i uwagi. Podgląd i kopiowanie niczego nie wysyłają. ';
-  $('privacy-state').textContent = 'Zapytanie wysyłasz przyciskiem „Wyślij zapytanie” lub samodzielnie ze swojej poczty.';
+const checkButton = $('check-availability');
+const availability = $('inquiry-availability');
+const notice = $('dataNoticeAccepted').closest('label');
+notice.hidden = true;
+let checkingReady = false;
+let unavailableMessage = null;
+
+function applyAvailability(available) {
+  const restoreFocus = document.activeElement === checkButton;
+  online = available;
+  checkButton.hidden = online;
+  $('send-inquiry').hidden = notice.hidden = !online;
+  for (const id of ['name', 'locality', 'dataNoticeAccepted']) $(id).required = online;
+  $('preview-config').className = online ? 'btn btn-ghost' : 'btn btn-volt';
+  availability.textContent = online
+    ? 'Wysyłka online jest dostępna. Kliknij „Wyślij zapytanie”, aby zapisać dane i otrzymać numer zgłoszenia. Możesz też przygotować wiadomość do wysłania z własnej poczty.'
+    : 'Wysyłka online jest chwilowo niedostępna. Możesz sprawdzić dostępność bez wysyłania danych lub przygotować wiadomość na kuba@ampower.pl.';
+  document.querySelector('label[for="name"]').textContent = online ? 'Imię — wymagane' : 'Imię — opcjonalnie';
+  document.querySelector('label[for="locality"]').textContent = online ? 'Miejscowość realizacji — wymagana' : 'Miejscowość realizacji — opcjonalnie';
+  $('submission-privacy').firstChild.textContent = online
+    ? 'Do AMPOWER trafią wybrane opcje, dane kontaktowe i uwagi. Podgląd i kopiowanie niczego nie wysyłają. '
+    : 'Przygotowanie lub skopiowanie tekstu niczego nie wysyła. Wyślij szkic samodzielnie ze swojej poczty. ';
+  $('privacy-state').textContent = online
+    ? 'Zapytanie wysyłasz przyciskiem „Wyślij zapytanie” lub samodzielnie ze swojej poczty.'
+    : 'Konfigurator przygotowuje treść wiadomości. Ty decydujesz, kiedy i jak ją wyślesz.';
+  if (!online && checkingSubmission) {
+    checkingSubmission = false;
+    submitted = true;
+    renderErrors(validate(read()));
+  }
   syncPanels(read());
-});
+  if (online && unavailableMessage) {
+    if ($('action-status').textContent === unavailableMessage) $('action-status').textContent = '';
+    unavailableMessage = null;
+  }
+  if (online && restoreFocus) $('dataNoticeAccepted').focus();
+}
+
+async function refreshAvailability() {
+  if ((online && checkButton.hidden) || sending || checkingReady) return;
+  checkingReady = true;
+  $('send-inquiry').disabled = true;
+  checkButton.setAttribute('aria-disabled', 'true');
+  availability.textContent = 'Sprawdzam dostępność wysyłki online…';
+  try {
+    applyAvailability(await isAvailable(INQUIRY_CONFIG));
+  } finally {
+    checkingReady = false;
+    syncReceipt(read());
+    checkButton.removeAttribute('aria-disabled');
+  }
+}
+checkButton.addEventListener('click', refreshAvailability);
+window.addEventListener('online', refreshAvailability);
+refreshAvailability();
 
 $('copy-config').addEventListener('click', async () => {
   if (!preparedText && !prepare()) return;
+  const sequence = submissionSequence;
   const text = preparedText;
   const revision = draftRevision;
+  const initialFocus = document.activeElement;
   const button = $('copy-config');
   button.disabled = true;
   try {
     await navigator.clipboard.writeText(text);
+    if (sequence !== submissionSequence) return;
     $('action-status').textContent = revision === draftRevision
       ? 'Konfiguracja skopiowana. Wklej ją do swojej wiadomości.'
       : 'Skopiowano wcześniejszą wersję. Zmieniono konfigurację — przygotuj i skopiuj aktualną wiadomość.';
   } catch {
+    if (sequence !== submissionSequence) return;
     if (revision !== draftRevision) {
       $('action-status').textContent = 'Nie skopiowano konfiguracji. Przygotuj aktualną wiadomość i spróbuj ponownie.';
       return;
     }
     $('action-status').textContent = 'Nie udało się skopiować tekstu. Zaznacz podsumowanie i skopiuj je ręcznie.';
-    $('message-preview').focus();
-    $('message-preview').select();
-  } finally { button.disabled = false; }
+    if (canFocusResult(revision, initialFocus)) {
+      $('message-preview').focus();
+      $('message-preview').select();
+    }
+  } finally {
+    if (sequence === submissionSequence) button.disabled = false;
+  }
 });
 update();
 form.hidden = false;

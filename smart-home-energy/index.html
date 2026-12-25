@@ -42,10 +42,11 @@
 <meta property="og:title" content="Smart Home – Grębocice, Głogów i Polkowice | AmPower">
 <meta property="og:description" content="Automatyka domu w Grębocicach, Głogowie i Polkowicach. Połącz zgodne rolety, światła i ogrzewanie. Sprawdź cennik montażu i konfiguracji zdalnej.">
 <meta name="theme-color" content="#181613">
-<link rel="stylesheet" href="./style.css?v=1213">
+<link rel="stylesheet" href="./style.css?v=1217b">
 <link rel="stylesheet" href="/assets/navigation.css?v=1213">
 <script src="/assets/site-menu.js?v=1213"></script>
-<script type="module" src="./app.js?v=1216a"></script>
+<script type="module" src="./app.js?v=1220b"></script>
+<script defer src="./select-descriptions.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,7 +170,7 @@
  <div class="section-head"><p class="eyebrow">Twój zakres</p><h2>Co chcesz połączyć?</h2><p>Wybierz urządzenia i swój cel. Szczegóły techniczne są opcjonalne — jeśli czegoś nie wiesz, ustalimy to podczas rozmowy.</p></div>
  <p id="config-fallback" class="note">Konfigurator wymaga JavaScript. Jeśli nie jest dostępny, opisz urządzenia w wiadomości na <a href="mailto:kuba@ampower.pl">kuba@ampower.pl</a> albo <a href="tel:+48785668797">zadzwoń: 785 668 797</a>.</p>
  <form id="smart-form" hidden novalidate>
-  <div id="error-summary" class="error-summary" tabindex="-1" hidden><h3>Sprawdź wskazane pola, aby przygotować zapytanie</h3><ul id="error-list"></ul></div>
+  <div id="error-summary" class="error-summary" role="group" aria-labelledby="error-title" tabindex="-1" hidden><h3 id="error-title">Sprawdź wskazane pola, aby przygotować zapytanie</h3><ul id="error-list"></ul></div>
   <div class="config-layout">
    <div class="choices-column">
     <fieldset id="categories" aria-describedby="categories-help categories-error"><legend>Urządzenia i systemy — wybierz dowolne</legend><div class="category-grid">
@@ -188,9 +189,9 @@
 
     </div><p class="help" id="categories-help">Sprawdzamy kompatybilność konkretnego modelu i potrzebnych funkcji. Wybór kategorii nie potwierdza możliwości integracji.</p><p class="field-error" id="categories-error" hidden></p></fieldset>
     <fieldset id="goals" aria-describedby="goals-help goals-error"><legend>Co chcesz osiągnąć? Możesz wybrać kilka celów.</legend><div class="choice-list">
-     <label class="choice" for="goal-app"><input type="checkbox" id="goal-app" name="goal" value="app"><span>Chcę sterować z jednej aplikacji.</span></label>
-     <label class="choice" for="goal-automation"><input type="checkbox" id="goal-automation" name="goal" value="automation"><span>Chcę automatyzacje.</span></label>
-     <label class="choice" for="goal-energy"><input type="checkbox" id="goal-energy" name="goal" value="energy"><span>Chcę analizę i optymalizację energii.</span></label>
+     <label class="choice" for="goal-app"><input type="checkbox" id="goal-app" name="goal" value="app"><span>Chcę sterować urządzeniami w jednej aplikacji.</span></label>
+     <label class="choice" for="goal-automation"><input type="checkbox" id="goal-automation" name="goal" value="automation"><span>Chcę, żeby wybrane urządzenia działały automatycznie.</span></label>
+     <label class="choice" for="goal-energy"><input type="checkbox" id="goal-energy" name="goal" value="energy"><span>Chcę sprawdzić, kiedy zużywam energię i jak ograniczyć jej zużycie.</span></label>
     </div><p class="help" id="goals-help">Najpierw sprawdzimy dostępne pomiary i możliwości urządzeń. Nie gwarantujemy określonych oszczędności ani sterowania każdym magazynem lub ładowarką.</p><p class="field-error" id="goals-error" hidden></p></fieldset>
     <div id="device-details"></div>
     <details class="common-details"><summary>Dom i dostęp do sterowania — opcjonalnie</summary><div class="details-content">
@@ -242,7 +243,8 @@
    <div class="spam-trap" aria-hidden="true"><label for="website">Pozostaw puste</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
    <label class="choice" for="dataNoticeAccepted"><input type="checkbox" id="dataNoticeAccepted" name="dataNoticeAccepted" aria-describedby="dataNoticeAccepted-error"><span>Zapoznałem/am się z <a href="#dane-zapytania">informacją o przetwarzaniu danych</a>.</span></label><p class="field-error" id="dataNoticeAccepted-error" hidden></p>
 
-   <p class="note" id="inquiry-availability">Jeśli wysyłka online jest niedostępna, wybierz „Przygotuj wiadomość” i wyślij szkic z własnej poczty na kuba@ampower.pl.</p>
+   <p class="note" id="inquiry-availability" role="status">Jeśli wysyłka online jest niedostępna, wybierz „Przygotuj wiadomość” i wyślij szkic z własnej poczty na kuba@ampower.pl.</p>
+   <button type="button" class="btn btn-ghost" id="check-availability" aria-describedby="inquiry-availability" hidden>Sprawdź dostępność wysyłki online</button>
    <div class="actions"><button class="btn btn-volt" type="submit" id="send-inquiry" hidden>Wyślij zapytanie</button><button class="btn btn-volt" type="button" id="preview-config">Przygotuj wiadomość</button><button class="btn btn-ghost" type="button" id="copy-config">Kopiuj konfigurację</button></div>
    <p class="privacy" id="submission-privacy">Dane pozostają w tej stronie do czasu wysłania wiadomości w Twojej aplikacji pocztowej. Samo przygotowanie lub skopiowanie tekstu niczego nie wysyła. <a href="/prywatnosc/">Prywatność i cookies</a>.</p>
    <p class="status" id="action-status" tabindex="-1" role="status" aria-live="polite"></p>
@@ -300,23 +302,23 @@
  <div class="actions"><a class="btn btn-volt" href="/smart-home-energy/#konfigurator">Chcę podobne scenariusze</a></div>
 </div></section>
 <section class="section" id="smart-pakiety"><div class="wrap">
- <div class="section-head"><p class="eyebrow">Możesz zacząć od małego zakresu</p><h2 class="display">Dobierz zakres do swojego domu</h2><p>Pakiety pomagają opisać potrzeby. Cenę ustalamy na podstawie urządzeń, dostępnych integracji i prac — sama nazwa pakietu nie określa kosztu.</p></div>
+ <div class="section-head"><p class="eyebrow">Możesz zacząć od małego zakresu</p><h2 class="display">Dobierz zakres do swojego domu</h2><p>To przykłady. Po przejściu wybierzesz urządzenia i cel. Pakiety pomagają opisać potrzeby. Cenę ustalamy na podstawie urządzeń, dostępnych integracji i prac — sama nazwa pakietu nie określa kosztu.</p></div>
  <div class="grid three">
-  <article class="card"><p class="eyebrow">START</p><h3>Wygodny początek</h3><p>Połączenie kilku zgodnych urządzeń i uporządkowanie codziennej obsługi. Dobór centrali, podstawowy panel, proste scenariusze i przekazanie obsługi.</p><p class="help">Typowy kierunek: wybrane światła i czujniki. Rolety lub inne systemy oceniamy jako rozszerzenie.</p><p><strong>Wycena indywidualna</strong></p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Dobierz zakres START</a></article>
-  <article class="card"><p class="eyebrow">STANDARD</p><h3>Wspólne scenariusze</h3><p>Światła, rolety i zakwalifikowane systemy temperatury mogą współpracować w uzgodnionych scenariuszach. Możliwy jest również podstawowy podgląd zużycia energii.</p><p class="help">Ogrzewanie wymaga sprawdzenia regulatora i przetestowania konkretnego rozwiązania.</p><p><strong>Wycena indywidualna</strong></p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Dobierz zakres STANDARD</a></article>
-  <article class="card"><p class="eyebrow">PREMIUM</p><h3>Energia i bardziej złożone integracje</h3><p>Szersza analiza, etapowe uruchomienie i testy. Zakres może obejmować odczyty PV, magazynu i ładowarki oraz uzgodnione reguły dla kompatybilnych urządzeń.</p><p class="help">Sterowanie energią wymaga odrębnej kwalifikacji i pilotażu. System nie zastępuje zabezpieczeń producenta.</p><p><strong>Zakres indywidualny, po kwalifikacji</strong></p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Omów zakres PREMIUM</a></article>
+  <article class="card"><p class="eyebrow">START</p><h3 id="pakiet-start">Wygodny początek</h3><p>Połączenie kilku zgodnych urządzeń i uporządkowanie codziennej obsługi. Dobór centrali, podstawowy panel, proste scenariusze i przekazanie obsługi.</p><p class="help">Typowy kierunek: wybrane światła i czujniki. Rolety lub inne systemy oceniamy jako rozszerzenie.</p><p><strong>Wycena indywidualna</strong></p><a class="btn btn-ghost" href="#konfigurator" aria-describedby="pakiet-start">Przejdź do wyboru urządzeń</a></article>
+  <article class="card"><p class="eyebrow">STANDARD</p><h3 id="pakiet-standard">Wspólne scenariusze</h3><p>Światła, rolety i zakwalifikowane systemy temperatury mogą współpracować w uzgodnionych scenariuszach. Możliwy jest również podstawowy podgląd zużycia energii.</p><p class="help">Ogrzewanie wymaga sprawdzenia regulatora i przetestowania konkretnego rozwiązania.</p><p><strong>Wycena indywidualna</strong></p><a class="btn btn-ghost" href="#konfigurator" aria-describedby="pakiet-standard">Przejdź do wyboru urządzeń</a></article>
+  <article class="card"><p class="eyebrow">PREMIUM</p><h3 id="pakiet-premium">Energia i bardziej złożone integracje</h3><p>Szersza analiza, etapowe uruchomienie i testy. Zakres może obejmować odczyty PV, magazynu i ładowarki oraz uzgodnione reguły dla kompatybilnych urządzeń.</p><p class="help">Sterowanie energią wymaga odrębnej kwalifikacji i pilotażu. System nie zastępuje zabezpieczeń producenta.</p><p><strong>Zakres indywidualny, po kwalifikacji</strong></p><a class="btn btn-ghost" href="#konfigurator" aria-describedby="pakiet-premium">Przejdź do wyboru urządzeń</a></article>
  </div>
  <p class="help">Możemy zacząć od mniejszego zakresu i zaplanować kolejne etapy. Przed realizacją ustalamy funkcje, prace, koszty i sposób odbioru.</p>
 </div></section>
 <section class="section" id="smart-realizacja"><div class="wrap">
  <div class="section-head"><p class="eyebrow">Sposób realizacji</p><h2 class="display">Na miejscu albo zdalnie — zależnie od instalacji</h2></div>
  <div class="grid two">
-  <article class="card"><h3>Montaż i konfiguracja na miejscu</h3><p>Sprawdzamy urządzenia oraz warunki instalacji. Moduły i prace elektryczne ujmujemy osobno w wycenie. Konfigurujemy uzgodnione integracje i sprawdzamy ich działanie.</p><p>Z Czerńczyc dojeżdżamy do Grębocic, Głogowa i Polkowic. Planujesz remont? Przed zamknięciem ścian możemy wspólnie z Tobą ustalić rozmieszczenie sterowników i zakres <a href="/instalacje-elektryczne/">prac elektrycznych</a>.</p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Zapytaj o realizację lokalną</a></article>
-  <article class="card"><h3>Zestaw z konfiguracją zdalną</h3><p>Możemy przygotować centralę opartą na Home Assistant i uruchomić integracje podczas sesji zdalnej. Rozwiązanie przeznaczone jest dla zakwalifikowanych, działających urządzeń, które nie wymagają nowych prac przy instalacji 230 V.</p><p class="help">Potrzebne są odpowiednia sieć, internet na czas sesji i osoba na miejscu do podłączenia oraz parowania. Bezpieczny dostęp i ewentualne koszty usług zewnętrznych uzgadniamy osobno.</p><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Sprawdź możliwość konfiguracji zdalnej</a></article>
+  <article class="card"><h3 id="realizacja-lokalna">Montaż i konfiguracja na miejscu</h3><p>Sprawdzamy urządzenia oraz warunki instalacji. Moduły i prace elektryczne ujmujemy osobno w wycenie. Konfigurujemy uzgodnione integracje i sprawdzamy ich działanie.</p><p>Z Czerńczyc dojeżdżamy do Grębocic, Głogowa i Polkowic. Planujesz remont? Przed zamknięciem ścian możemy wspólnie z Tobą ustalić rozmieszczenie sterowników i zakres <a href="/instalacje-elektryczne/">prac elektrycznych</a>.</p><a class="btn btn-ghost" href="#konfigurator" aria-describedby="realizacja-lokalna">Wybierz sposób realizacji w formularzu</a></article>
+  <article class="card"><h3 id="realizacja-zdalna">Zestaw z konfiguracją zdalną</h3><p>Możemy przygotować centralę opartą na Home Assistant i uruchomić integracje podczas sesji zdalnej. Rozwiązanie przeznaczone jest dla zakwalifikowanych, działających urządzeń, które nie wymagają nowych prac przy instalacji 230 V.</p><p class="help">Potrzebne są odpowiednia sieć, internet na czas sesji i osoba na miejscu do podłączenia oraz parowania. Bezpieczny dostęp i ewentualne koszty usług zewnętrznych uzgadniamy osobno.</p><a class="btn btn-ghost" href="#konfigurator" aria-describedby="realizacja-zdalna">Wybierz sposób realizacji w formularzu</a></article>
  </div>
  <h3 style="margin-top:32px">Od zapytania do uruchomienia</h3>
  <ol class="process"><li><strong>Wybierasz zakres.</strong> Zaznaczasz urządzenia i cele albo opisujesz je podczas rozmowy.</li><li><strong>Sprawdzamy możliwości.</strong> Weryfikujemy modele i instalację. Zakres i koszt dodatkowego audytu lub pilota ustalamy wcześniej.</li><li><strong>Otrzymujesz ofertę.</strong> Osobno pokazujemy sprzęt, instalację, konfigurację i pozostałe koszty.</li><li><strong>Uruchamiamy i przekazujemy.</strong> Testujemy uzgodnione funkcje, pokazujemy obsługę i przekazujemy dokumentację.</li></ol>
- <p><a href="/instalacje-elektryczne/">Poznaj także usługi elektryczne AmPower</a> · <a href="/montaz-klimatyzacji/">Montaż klimatyzacji</a> · <a href="/#kalkulator">Kalkulator pozostałych usług</a></p>
+ <p><a href="/instalacje-elektryczne/">Poznaj także usługi elektryczne AmPower</a> · <a href="/montaz-klimatyzacji/">Montaż klimatyzacji</a> · <a href="/#kalkulator">Koszt pozostałych prac</a></p>
 </div></section>
 <section class="section" id="smart-wsparcie"><div class="wrap">
  <div class="section-head"><p class="eyebrow">Przekazanie i opieka</p><h2 class="display">Co po uruchomieniu?</h2><p>Omawiamy obsługę, dokumentujemy uzgodnione scenariusze oraz sposób ręcznego sterowania. Ustalamy zasady kopii konfiguracji i zgłaszania problemów.</p></div>
@@ -324,19 +326,21 @@
  <div class="actions"><a class="btn btn-ghost" href="/smart-home-energy/#konfigurator">Zapytaj o wsparcie</a></div>
 </div></section>
 <section class="section" id="cennik"><div class="wrap">
- <div class="section-head"><p class="eyebrow">Cennik Smart Home</p><h2>Wybierz zakres, który jest Ci potrzebny</h2><p>Pomagamy jednorazowo albo w ramach dobrowolnej opieki. Każdy dodatkowy koszt uzgodnimy przed rozpoczęciem prac.</p></div>
+ <div class="section-head"><p class="eyebrow">Cennik Smart Home</p><h2>Wybierz zakres, który jest Ci potrzebny</h2><p>Pomagamy jednorazowo albo w ramach dobrowolnej opieki. Do kwot netto doliczamy VAT. Przykłady brutto pokazują koszt przy podstawowej stawce 23% oraz przy 8% wyłącznie wtedy, gdy dana usługa spełnia warunki obniżonej stawki. Przed zleceniem potwierdzimy właściwą stawkę i kwotę do zapłaty.</p></div>
  <div class="grid three">
-  <article class="card"><h3>Pomoc zdalna</h3><p><strong>162 zł za pierwszą godzinę</strong></p><p>Diagnoza i proste poprawki. Kolejne 30 minut: 81 zł po wcześniejszym uzgodnieniu.</p></article>
-  <article class="card"><h3>Serwis na miejscu</h3><p><strong>od 270 zł za pierwszą godzinę pracy</strong></p><p>Dojazd i ewentualne części wyceniamy przed wizytą. Większy zakres i dalsze prace ustalamy wcześniej.</p></article>
-  <article class="card"><h3>Integracja systemu</h3><p><strong>od 162 zł za proste połączenie</strong></p><p>Przy działającej centrali i po sprawdzeniu zgodności urządzeń. Sprzęt i montaż osobno.</p></article>
+  <article class="card"><h3>Pomoc zdalna</h3><p><strong>184,50 zł brutto przy 23% VAT za pierwszą godzinę</strong><br>150 zł netto + VAT<br>162 zł brutto przy 8% VAT, jeśli przysługuje</p><p>Diagnoza i proste poprawki. Dalszą pracę uzgadniamy wcześniej.</p><p><strong>92,25 zł brutto przy 23% VAT za kolejne 30 minut</strong><br>75 zł netto + VAT<br>81 zł brutto przy 8% VAT, jeśli przysługuje.</p></article>
+  <article class="card"><h3>Serwis na miejscu</h3><p><strong>od 307,50 zł brutto przy 23% VAT za pierwszą godzinę pracy</strong><br>od 250 zł netto + VAT<br>od 270 zł brutto przy 8% VAT, jeśli przysługuje</p><p>Dojazd i ewentualne części wyceniamy przed wizytą. Większy zakres i dalsze prace ustalamy wcześniej.</p></article>
+  <article class="card"><h3>Integracja systemu</h3><p><strong>od 184,50 zł brutto przy 23% VAT za proste połączenie</strong><br>od 150 zł netto + VAT<br>od 162 zł brutto przy 8% VAT, jeśli przysługuje</p><p>Przy działającej centrali i po sprawdzeniu zgodności urządzeń. Sprzęt i montaż osobno.</p></article>
  </div>
  <div class="grid two" style="margin-top:20px">
-  <article class="card"><h3>Opieka podstawowa</h3><p><strong>529,20 zł / rok</strong></p><p>Jeden przegląd zdalny oraz pomoc w ramach łącznego limitu 2 godzin pracy rocznie.</p></article>
-  <article class="card"><h3>Opieka rozszerzona</h3><p><strong>1 069,20 zł / rok</strong></p><p>Dwa przeglądy zdalne oraz pomoc w ramach łącznego limitu 5 godzin pracy rocznie.</p></article>
+  <article class="card"><h3>Opieka podstawowa</h3><p><strong>602,70 zł brutto przy 23% VAT za rok</strong><br>490 zł netto + VAT<br>529,20 zł brutto przy 8% VAT, jeśli przysługuje</p><p>Jeden przegląd zdalny oraz pomoc w ramach łącznego limitu 2 godzin pracy rocznie.</p></article>
+  <article class="card"><h3>Opieka rozszerzona</h3><p><strong>1 217,70 zł brutto przy 23% VAT za rok</strong><br>990 zł netto + VAT<br>1 069,20 zł brutto przy 8% VAT, jeśli przysługuje</p><p>Dwa przeglądy zdalne oraz pomoc w ramach łącznego limitu 5 godzin pracy rocznie.</p></article>
  </div>
  <p class="note">Przeglądy, aktualizacje i pomoc zużywają wspólny limit godzin. Wizyty, części, nowe integracje i prace ponad limit wyceniamy osobno. Abonament jest dobrowolny.</p>
- <h3>Chcesz połączyć kilka aplikacji?</h3><p>Połączenie 10 prostych, zgodnych systemów we wspólnym panelu to orientacyjnie <strong>1 620 zł–2 700 zł</strong>, gdy masz już działającą centralę Home Assistant. Liczba aplikacji nie zawsze oznacza liczbę integracji: przed ofertą sprawdzimy modele i uzgodnimy zakres. Sprzęt, montaż i dojazd są osobno.</p>
- <p>Podane ceny są cenami brutto i zawierają 8% VAT na usługi. Własne błędy objęte odpowiedzialnością za wykonanie usuwamy bez ponownego naliczania za naprawę.</p>
+ <h3>Chcesz połączyć kilka aplikacji?</h3><p>Poniższy szacunek obejmuje połączenie 10 prostych, zgodnych systemów we wspólnym panelu. Zakładamy, że masz już działającą centralę Home Assistant.</p>
+ <p><strong>1 845–3 075 zł brutto przy 23% VAT</strong><br>1 500–2 500 zł netto + VAT<br>1 620–2 700 zł brutto przy 8% VAT, jeśli przysługuje</p>
+ <p>Liczba aplikacji nie zawsze oznacza liczbę integracji: przed ofertą sprawdzimy modele i uzgodnimy zakres. Sprzęt, montaż i dojazd są osobno.</p>
+ <p>Własne błędy objęte odpowiedzialnością za wykonanie usuwamy bez ponownego naliczania za naprawę.</p>
  <div class="actions"><a class="btn btn-volt" href="#konfigurator">Zapytaj o swój zakres</a><a class="btn btn-ghost" href="tel:+48785668797">Zadzwoń: 785 668 797</a></div>
 </div></section>
 <section class="section faq" id="smart-faq"><div class="wrap">

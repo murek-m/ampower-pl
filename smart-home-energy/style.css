@@ -173,3 +173,9 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 .privacy-page .section p,.privacy-page code { overflow-wrap:anywhere; }
 
 .error-link{font:inherit;text-align:left;background:none;border:0;cursor:pointer;text-decoration:underline;min-height:44px}
+
+.selected-description { font-size:1rem; margin:6px 0 0; overflow-wrap:anywhere; }
+.smart-offer .feature :focus-visible { outline-color:#a6d9ff; }
+@media (forced-colors:active) {
+  .smart-offer :focus-visible, .smart-offer .feature :focus-visible { outline-color:Highlight; }
+}

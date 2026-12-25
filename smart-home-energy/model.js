@@ -1,6 +1,6 @@
-import { PRICE_BOOK } from './price-book.js?v=b375c368ae19e9a3';
-import { estimate, selectionFromRaw } from './pricing.js?v=b375c368ae19e9a3';
-import { ACCESS, CATEGORIES, CONNECTION, CONTACT, DELIVERY, GOALS, HOST, PRICE_POLICY, PROJECT_FIELDS, SECURITY, STATUS, UNKNOWN, YES_NO } from './data.js?v=b375c368ae19e9a3';
+import { PRICE_BOOK } from './price-book.js?v=1217b';
+import { estimate, selectionFromRaw } from './pricing.js?v=1220b';
+import { ACCESS, CATEGORIES, CONNECTION, CONTACT, DELIVERY, GOALS, HOST, PRICE_POLICY, PROJECT_FIELDS, SECURITY, STATUS, UNKNOWN, YES_NO } from './data.js?v=1217b';
 
 const clean = value => String(value ?? '').trim();
 const option = (value, choices) => Object.hasOwn(choices, value) ? value : UNKNOWN;
@@ -135,7 +135,7 @@ export function buildInquiry(raw) {
   };
 }
 
-export function inquiryText(inquiry) {
+export function inquiryText(inquiry, includeContact = true) {
   const lines = ['Dzień dobry, proszę o omówienie możliwości i indywidualną wycenę Smart Home & Energy.', '', 'Wybrane integracje:'];
   for (const entry of inquiry.categories) {
     const c = CATEGORIES.find(item => item.id === entry.id);
@@ -155,8 +155,8 @@ export function inquiryText(inquiry) {
   const project = projectLines(inquiry.project);
   if (project.length) lines.push('', 'Ustawienia dodatkowe:', ...project, 'Zakres i koszt dodatkowych prac oraz wsparcia potwierdzimy w ofercie.');
   if (inquiry.categories.some(c => c.id === 'storage' && c.answers.sharedPv === 'yes')) lines.push('PV i magazyn: wspólny system do weryfikacji, bez automatycznego liczenia dwóch integracji.');
-  if (inquiry.name) lines.push('Imię: ' + inquiry.name);
-  lines.push('Preferowany kontakt: ' + (inquiry.contact.channel === 'phone' ? 'telefon' : 'e-mail'), 'Kontakt: ' + inquiry.contact.value);
+  if (includeContact && inquiry.name) lines.push('Imię: ' + inquiry.name);
+  if (includeContact) lines.push('Preferowany kontakt: ' + (inquiry.contact.channel === 'phone' ? 'telefon' : 'e-mail'), 'Kontakt: ' + inquiry.contact.value);
   if (inquiry.notes) lines.push('Uwagi: ' + inquiry.notes);
   lines.push('', 'Cena: ' + inquiry.pricing.title, inquiry.pricing.reason, ...inquiry.pricing.messages,
     'Podział do ustalenia: sprzęt i materiały; prace instalacyjne; konfiguracja; osobno dojazd / wysyłka, usługi zewnętrzne i opcjonalna opieka.',
