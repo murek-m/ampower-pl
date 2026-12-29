@@ -30,32 +30,42 @@
 <meta property="og:site_name" content="AMPOWER">
 <link rel="canonical" href="https://ampower.pl/prywatnosc/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/smart-home-energy/style.css?v=1213">
-<link rel="stylesheet" href="/assets/navigation.css?v=1213">
+<link rel="preload" href="/smart-home-energy/fonts/archivo-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/smart-home-energy/fonts/archivo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/smart-home-energy/fonts/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/smart-home-energy/fonts/ibm-plex-sans-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/smart-home-energy/style.css?v=1229c">
+<link rel="stylesheet" href="/assets/navigation.css?v=1229c">
 <link rel="stylesheet" href="/assets/consent.css?v=b375c368ae19e9a3">
 <script defer src="/assets/consent.js?v=b375c368ae19e9a3"></script>
 </head>
 <body class="privacy-page">
-<header><nav class="nav" aria-label="Nawigacja"><a class="brand" href="/">AMPOWER</a><a href="/">Wróć na stronę główną</a></nav></header>
+<header><nav class="nav" aria-label="Nawigacja"><a class="brand" href="/" aria-label="AmPower — strona główna">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#181613"><polygon points="13.5,2 5,13.5 10.6,13.5 9.2,22 19,10 13,10"></polygon></svg>
+      </span>
+      <span class="brand-name">AM<span>POWER</span></span>
+    </a><a href="/">Wróć na stronę główną</a></nav></header>
 <main>
 <section class="hero"><div class="wrap"><p class="eyebrow">Twoje dane</p><h1>Prywatność i cookies</h1><p class="lead">Konfigurator działa bez konta. Samo przygotowanie wiadomości nie wysyła jej do AMPOWER. Nie stosujemy analitycznych cookies.</p></div></section>
 <section class="section"><div class="wrap">
-<h2>Kto odpowiada za dane?</h2>
+<nav class="privacy-links" aria-label="Spis treści"><a href="#zapytania">Kontakt</a><a href="#kalkulator">Wycena</a><a href="#smart">Smart Home</a><a href="#pv">PV Mining</a><a href="#prawa">Twoje prawa</a></nav>
+<h2 id="administrator">Kto odpowiada za dane?</h2>
 <p>Administratorem jest AmPower Jakub Babiej, Czerńczyce 1/2, 59-150 Grębocice, NIP 5020121689. W sprawach prywatności napisz na <a href="mailto:kuba@ampower.pl">kuba@ampower.pl</a> lub zadzwoń: <a href="tel:+48785668797">785 668 797</a>.</p>
-<h2>Zapytania i kontakt</h2>
+<h2 id="zapytania">Zapytania i kontakt</h2>
 <p>Jeśli kontaktujesz się z nami telefonicznie, SMS-em lub e-mailem, wykorzystujemy przekazane dane do odpowiedzi, ustalenia potrzeb i przygotowania oferty. Podanie danych jest dobrowolne; potrzebny jest sposób skontaktowania się z Tobą. Nie przesyłaj haseł, tokenów ani kodów alarmowych.</p>
 <p>Działania przed zawarciem umowy podejmowane na Twoje żądanie opieramy na art. 6 ust. 1 lit. b RODO. Obsługa korespondencji i ewentualnych roszczeń może wynikać z prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f), a dokumentacja związana z realizacją zamówienia także z obowiązków prawnych (lit. c).</p>
 <p>Dane zapytania są potrzebne przez czas obsługi sprawy. Dalsze przechowywanie zależy od jej wyniku: dokumenty związane z umową i rozliczeniem podlegają właściwym obowiązkom przechowywania, a materiały potrzebne do ustalenia lub obrony roszczeń — terminom dotyczącym tych roszczeń. Niezbędny zakres oceniamy dla konkretnej sprawy.</p>
-<h2>Kalkulator wyceny na stronie głównej</h2>
+<h2 id="kalkulator">Kalkulator wyceny na stronie głównej</h2>
 <p>Wybrane usługi i ich parametry zapamiętujemy w pamięci sesji karty (sessionStorage), żeby można było wrócić do obliczeń po odświeżeniu. Przycisk „Wyczyść wycenę” usuwa ten zapis i szkic ze strony. Przywrócenie sesji przez przeglądarkę może przywrócić wcześniej zapisane wybory. Link SMS lub e-mail otwiera Twoją aplikację z treścią do samodzielnego wysłania.</p>
-<h2>Konfigurator Smart Home &amp; Energy</h2>
+<h2 id="smart">Konfigurator Smart Home &amp; Energy</h2>
 <p>Szkic powstaje w przeglądarce i znika po odświeżeniu strony. Podgląd i kopiowanie nie przekazują nam jego treści. Po skopiowaniu tekst pozostaje w schowku urządzenia. Możesz wysłać szkic samodzielnie ze swojej poczty.</p>
 <p>Po kliknięciu „Wyślij zapytanie” przekazujesz AMPOWER wybrany zakres, imię, miejscowość, e-mail, podany numer telefonu, preferencje kontaktu i uwagi. Numer zgłoszenia potwierdza zapis w kolejce Cloudflare D1 w UE. Google Apps Script przekazuje zapytanie do naszej skrzynki w iCloud Mail.</p>
 <p>Po potwierdzeniu wysyłki usuwamy treść z aktywnej kolejki. Numer zgłoszenia i dane techniczne służące do wykrywania duplikatów usuwamy w pierwszym cyklu obsługi po upływie doby od potwierdzenia.</p>
 <p>Jeśli przekazanie zapytania do skrzynki się nie powiedzie, zachowujemy je w kolejce na czas ponowienia wysyłki lub wyjaśnienia problemu. Usunięcie treści z aktywnej kolejki nie usuwa jej od razu z historii odzyskiwania bazy. W używanym przez nas planie Cloudflare D1 można odtworzyć stan bazy z ostatnich 7 dni. Ten okres nie dotyczy wiadomości w naszej skrzynce. Więcej informacji zawiera <a href="https://developers.cloudflare.com/d1/reference/time-travel/">opis odzyskiwania danych w Cloudflare D1</a>.</p>
 <p>Przy otwarciu strony przeglądarka sprawdza dostępność usługi w Cloudflare bez przesyłania treści formularza. W celu ograniczenia spamu przy wysyłce tworzymy tymczasowy skrót na podstawie adresu IP. Liczniki usuwa automat po dobie. Dane techniczne oraz wiadomości mogą być przetwarzane poza EOG. Szczegóły znajdziesz w zasadach prywatności <a href="https://policies.google.com/privacy?hl=pl">Google</a> i <a href="https://www.apple.com/pl/legal/privacy/">Apple</a>.</p>
 <p>Nie przekazujemy do statystyk wpisanych danych ani treści wiadomości. Nie podejmujemy automatycznych decyzji o zawarciu umowy lub ostatecznej cenie.</p>
-<h2>Kalkulator PV Mining — lokalne parametry i szkic</h2>
+<h2 id="pv">Kalkulator PV Mining — lokalne parametry i szkic</h2>
 <p>PV Mining oblicza wyniki w Twojej przeglądarce. Parametry, wybór urządzeń oraz szkic wiadomości z Twoimi dopiskami i ewentualnymi danymi kontaktowymi zapisuje lokalnie w pamięci sesji danej karty (sessionStorage), aby zachować je po odświeżeniu i przejściu między wariantami kalkulatora. Zamknięcie karty zwykle kończy sesję, ale przeglądarka może ją później przywrócić. Aby świadomie usunąć szkic i parametry, wybierz „Wyczyść dane i przywróć założenia”. Nie wpisuj haseł, tokenów ani kodów alarmowych.</p>
 <p>Treść szkicu nie jest wysyłana przez kalkulator ani przekazywana do statystyk. Przycisk „Otwórz pocztę” przekazuje przygotowany tekst do Twojej aplikacji pocztowej; wiadomość wysyłasz samodzielnie. Skopiowany tekst pozostaje w schowku urządzenia, dopóki go nie zastąpisz lub nie usuniesz.</p>
 <h2>Profile CSV w PV Mining</h2>
@@ -68,7 +78,7 @@
 <h2>Odbiorcy i usługi zewnętrzne</h2>
 <p>Hosting strony zapewnia GitHub Pages. Cloudflare obsługuje kolejkę zapytań w D1 i statystyki odwiedzin. Podczas otwierania strony GitHub i Cloudflare otrzymują dane techniczne połączenia, w tym adres IP. Przekazywanie zapytań obsługuje Google Apps Script, a naszą skrzynkę pocztową obsługuje Apple w usłudze iCloud Mail. Przy kontakcie telefonicznym i SMS korzystamy z usług operatorów telekomunikacyjnych.</p>
 <p>Dostawcy mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym. W zależności od usługi i kraju stosują m.in. decyzje Komisji Europejskiej o odpowiednim stopniu ochrony lub standardowe klauzule umowne. Szczegóły opisują <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">polityka prywatności GitHub</a>, <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">warunki przetwarzania danych Cloudflare</a>, <a href="https://policies.google.com/privacy/frameworks?hl=pl">zasady transferu danych Google</a> i <a href="https://www.apple.com/legal/privacy/pl/">polityka prywatności Apple</a>. O informacje o zabezpieczeniach i ich kopię możesz zwrócić się do AMPOWER. Nie osadzamy map, filmów ani fontów pobieranych z zewnętrznych serwisów.</p>
-<h2>Twoje prawa</h2>
+<h2 id="prawa">Twoje prawa</h2>
 <p>Na warunkach RODO przysługuje Ci dostęp do danych, sprostowanie, usunięcie, ograniczenie przetwarzania i przenoszenie danych. Możesz zgłosić sprzeciw wobec przetwarzania opartego na uzasadnionym interesie, wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych. W sprawach dotyczących Twojej korespondencji skontaktuj się z AMPOWER.</p>
 <p class="help">Informacja zaktualizowana 25 grudnia 2026 r.</p>
 </div></section>

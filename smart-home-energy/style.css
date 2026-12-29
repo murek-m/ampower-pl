@@ -179,3 +179,60 @@ footer .wrap { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 @media (forced-colors:active) {
   .smart-offer :focus-visible, .smart-offer .feature :focus-visible { outline-color:Highlight; }
 }
+
+/* Pierwszy widok i formularz */
+.hero::after { content:none; }
+.hero { color:#faf9f5; padding:24px 0 clamp(42px,5.2vw,80px); }
+.hero .lead, .hero .help { color:#d5d6d1; }
+.hero .lead { line-height:1.55; }
+.smart-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:5%; padding-top:18px; }
+.smart-intro h1, .privacy-page h1 { font-size:clamp(2rem,4.35vw,3.8rem); letter-spacing:-.043em; }
+.smart-intro h1 span { display:block; }
+.smart-intro .actions { gap:8px; }
+.smart-intro .actions a { flex:0 1 auto; padding-inline:16px; }
+.smart-intro .help { margin-top:16px; }
+.smart-intro figure { margin:0; }
+.smart-intro img { display:block; width:100%; height:auto; border:1px solid #52554e; border-radius:5px; }
+.smart-intro figure > a { display:block; }
+.smart-intro figcaption { margin-top:12px; color:#d5d6d1; font-size:.94rem; }
+.smart-intro figcaption a { color:var(--volt); }
+.smart .section { padding-block:clamp(48px,5vw,76px); }
+.smart h2 { letter-spacing:-.04em; line-height:1.1; }
+.smart .section-head p.eyebrow { color:var(--accent); margin-top:0; }
+.smart .feature .section-head p.eyebrow { color:var(--volt); }
+.smart .section-head { margin-bottom:30px; }
+.smart .section + .section:not(.feature, .contact) { border-top:1px solid color-mix(in srgb,var(--line),transparent 62%); }
+.smart .grid .card { border:0; border-top:1px solid var(--line); background:none; padding:20px 0; border-radius:0; }
+.smart .grid { gap:28px; }
+.smart .automation-list li { border-left:2px solid var(--volt); }
+.smart .choice, .smart .summary-card, .smart .device-details, .smart .common-details { border-radius:5px; }
+.smart .choice { gap:10px; padding:12px; line-height:1.4; }
+.smart .choice input { margin:0; width:22px; height:22px; }
+.smart .choice:has(input:checked) { background:color-mix(in srgb, var(--volt) 10%, var(--surface)); }
+.smart .choice:hover { border-color:var(--accent); }
+.smart .choice:focus-within { outline:2px solid var(--focus); outline-offset:2px; }
+.smart .field :is(input,textarea,select) { font-size:max(16px,1rem); }
+.smart main section { scroll-margin-top:calc(77px + env(safe-area-inset-top)); }
+@media(max-width:1200px) { .smart main section { scroll-margin-top:calc(65px + env(safe-area-inset-top)); } }
+@media(max-height:500px) { .smart main section { scroll-margin-top:0; } }
+.smart .summary-card { border:1px solid var(--line); border-top:3px solid var(--volt); }
+.smart .summary-card h3 { letter-spacing:-.02em; }
+@media (max-width:880px) {
+  .smart-intro { grid-template-columns:minmax(0,1fr); gap:28px; padding:0; }
+  .smart-intro .actions { flex-wrap:wrap; }
+  .smart-intro .actions a { flex:1 1 auto; }
+  .smart-intro .actions a:first-child { flex-basis:100%; }
+  .smart-intro .lead { margin-top:16px; font-size:1.05rem; }
+  .smart-intro figure { max-width:540px; }
+  .smart .grid { gap:12px; }
+}
+@media (max-height:520px) { .smart .summary-card { position:static; max-height:none; } }
+/* Dokument prywatności */
+.privacy-page main .wrap { max-width:864px; }
+.privacy-page .hero { padding-block:clamp(38px,5vw,72px); }
+.privacy-page h2 { font-size:clamp(1.48rem,3vw,2rem); scroll-margin-top:94px; }
+.privacy-page .section p { line-height:1.78; }
+.privacy-page .section { padding-top:28px; }
+.privacy-links { display:flex; flex-wrap:wrap; gap:0 22px; margin-bottom:32px; border-bottom:1px solid var(--line); padding-bottom:18px; }
+.privacy-links a { min-height:44px; display:inline-flex; align-items:center; font-weight:600; }
+.privacy-page header a:not(.brand) { font-size:1rem; text-align:right; display:inline-flex; min-height:44px; align-items:center; }
