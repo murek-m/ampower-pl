@@ -6,7 +6,7 @@
   if (!ctx || !toggle) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
+  let paused = false;
   let visible = true;
   let frame = 0, last = 0, elapsed = 0;
   let wires = [], branches = [];
@@ -96,10 +96,11 @@
       ctx.lineTo(bx,by);
       ctx.stroke();
       if (b === front) {
-        const glow = ctx.createRadialGradient(bx,by,0,bx,by,13);
+        const radius = reduced.matches ? 8 : 13;
+        const glow = ctx.createRadialGradient(bx,by,0,bx,by,radius);
         glow.addColorStop(0, 'rgba(255,196,0,.83)');
         glow.addColorStop(1, 'rgba(255,196,0,0)');
-        dot(bx,by,13,glow);
+        dot(bx,by,radius,glow);
         dot(bx,by,3.8,gold);
         dot(bx,by,2.1,'#fffada');
       }
@@ -135,9 +136,8 @@
     toggle.title = label;
   }
 
-  // Redukcja ruchu wyłącza autostart. Przycisk daje wybór na tej stronie.
+  // Start automatyczny. Tylko przycisk zmienia ręczną pauzę.
   toggle.addEventListener('click', () => { paused = !paused; update(); });
-  reduced.addEventListener('change', () => { if (reduced.matches) { paused = true; update(); } });
   document.addEventListener('visibilitychange', update);
   window.addEventListener('pageshow', () => { layout(); update(); });
   if ('IntersectionObserver' in window) {
