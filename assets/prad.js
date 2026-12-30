@@ -1,42 +1,40 @@
-// Położenie przewodów zależy od układu treści. Same impulsy animuje CSS.
 (() => {
   const panel = document.querySelector('.home-intro .hero-inner');
   const circuit = panel?.querySelector('.circuit');
   const toggle = panel?.querySelector('.circuit-toggle');
   if (!circuit || !toggle) return;
 
-  const wires = circuit.querySelectorAll('g');
-  const eyebrow = panel.querySelector('.eyebrow');
-  const actions = panel.querySelector('.hero-ctas');
-  const signature = panel.querySelector('.signature');
+  const heading = panel.querySelector('h1');
+  const texts = [];
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const range = document.createRange();
+    range.selectNodeContents(walker.currentNode);
+    texts.push(range);
+  }
   let paused = false;
   let visible = true;
 
-  function drawWire(group, points) {
-    const path = points.map(([x, y], i) => (i ? 'L' : 'M') + Math.round(x) + ' ' + Math.round(y)).join(' ');
-    const [endX, endY] = points[points.length - 1];
-    group.querySelectorAll('path').forEach(line => line.setAttribute('d', path));
-    const contact = group.querySelector('circle');
-    contact.setAttribute('cx', Math.round(endX));
-    contact.setAttribute('cy', Math.round(endY));
-  }
-
+  // Oryginalny rysunek zajmuje ostatnie 500 jednostek widoku 1200 × 640.
+  // Dopasuj okno SVG do miejsca za najdłuższym wierszem, także po zmianie fontu.
   function layout() {
     const box = panel.getBoundingClientRect();
-    const w = box.width;
-    const h = box.height;
-    const top = eyebrow.getBoundingClientRect().top - box.top;
-    const sign = signature.getBoundingClientRect();
-    const bottom = box.bottom - sign.bottom;
-    const buttons = actions.getBoundingClientRect();
-    const edge = w - Math.min(18, (box.right - buttons.right) / 2);
-    const mid = (buttons.bottom + sign.top) / 2 - box.top;
-    const y1 = top * .38, y2 = top * .72;
-    const y3 = h - bottom * .74, y4 = h - bottom * .41;
-
-    drawWire(wires[0], [[w + 2, y1], [w * .85, y1], [w * .85, y2], [w * .59, y2], [w * .59, y1], [w * .34, y1]]);
-    drawWire(wires[1], [[w + 2, h * .28], [edge, h * .28], [edge, mid], [w * .63, mid]]);
-    drawWire(wires[2], [[w + 2, y4], [w * .84, y4], [w * .84, y3], [w * .47, y3], [w * .47, y4], [w * .19, y4]]);
+    const title = heading.getBoundingClientRect();
+    const end = Math.max(...texts.flatMap(text => Array.from(text.getClientRects(), line => line.right)));
+    const space = box.right - end - 12;
+    const scale = Math.min(space / 520, (title.height + 30) / 640);
+    if (!Number.isFinite(scale) || scale < 0.09) {
+      circuit.setAttribute('hidden', '');
+      toggle.hidden = true;
+      return;
+    }
+    circuit.style.width = 520 * scale + 'px';
+    circuit.style.height = 640 * scale + 'px';
+    circuit.style.top = title.top - box.top + title.height / 2 - 320 * scale + 'px';
+    circuit.style.setProperty('--wire-width', 1.5 / scale);
+    circuit.style.setProperty('--contact-radius', 3.5 / scale + 'px');
+    circuit.removeAttribute('hidden');
+    toggle.hidden = false;
   }
 
   function update() {
@@ -56,12 +54,12 @@
   }
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(layout);
-    [panel, eyebrow, actions, signature].forEach(element => observer.observe(element));
+    observer.observe(panel);
+    observer.observe(heading);
   } else {
     window.addEventListener('resize', layout);
   }
   layout();
   update();
-  circuit.removeAttribute('hidden');
-  toggle.hidden = false;
+  document.fonts.ready.then(layout);
 })();
