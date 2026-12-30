@@ -183,12 +183,13 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=1229d">
+<link rel="stylesheet" href="/assets/site.css?v=1230a">
 <link rel="stylesheet" href="/assets/navigation.css?v=1229c">
 <script src="/assets/site-menu.js?v=1213"></script>
 <link rel="stylesheet" href="/assets/consent.css?v=b375c368ae19e9a3">
 <script defer src="/assets/consent.js?v=b375c368ae19e9a3"></script>
 <script defer src="/assets/galeria.js?v=1229"></script>
+<script defer src="/assets/prad.js?v=1230a"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#top">Przejdź do treści</a>
@@ -234,6 +235,11 @@
 
   <section class="hero home-intro">
     <div class="hero-inner">
+      <svg class="circuit" aria-hidden="true" focusable="false" hidden>
+        <g><path/><path class="pulse" pathLength="795"/><circle r="3"/></g>
+        <g><path/><path class="pulse" pathLength="795"/><circle r="3"/></g>
+        <g><path/><path class="pulse" pathLength="795"/><circle r="3"/></g>
+      </svg>
       <p class="eyebrow">Grębocice · Głogów · Polkowice</p>
       <h1 class="display">Instalacje elektryczne, klimatyzacja <em>i Smart Home</em></h1>
       <p class="hero-sub">Budujesz dom lub planujesz remont? Pomogę Ci zaplanować instalacje, dobiorę urządzenia i zajmę się montażem.</p>
@@ -244,7 +250,15 @@
             785 668 797
           </a>
       </div>
-      <p class="signature"><a href="#o-firmie">Jakub Babiej</a> <span>AMPOWER od 2021 roku</span></p>
+      <p class="signature">
+        <a href="#o-firmie">Jakub Babiej</a> <span>AMPOWER od 2021 roku</span>
+        <button type="button" class="circuit-toggle" aria-label="Wstrzymaj animację przepływu prądu" hidden>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path class="pause-icon" d="M9 8h3v12H9zm7 0h3v12h-3z"/>
+            <path class="play-icon" d="M10 7.5 21 14l-11 6.5z"/>
+          </svg>
+        </button>
+      </p>
     </div>
     <figure class="showcase" aria-label="Wybrane zdjęcia instalacji">
       <img src="/assets/images/cc0c091eeab6e5c9.webp" alt="Klimatyzator LG zamontowany w jadalni z drewnianym stropem" width="1100" height="824" decoding="async" fetchpriority="high" srcset="/assets/images/37ed155154aa61ec.webp 480w, /assets/images/89a9fc743139ddf8.webp 640w, /assets/images/cc0c091eeab6e5c9.webp 1100w" sizes="(max-width: 880px) 100vw, 49vw">
