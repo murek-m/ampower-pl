@@ -803,21 +803,9 @@ a { text-underline-offset:4px; }
 .signature span { border-left:1px solid #72736d; padding-left:14px; line-height:1.2; }
 
 /* Obwód jest tłem, a tekst i odnośniki pozostają nad nim. */
-.home-intro .signature { position:relative; padding-right:44px; }
 .home-intro h1, .home-intro .eyebrow, .home-intro .signature { text-shadow:0 0 4px var(--panel),0 0 7px var(--panel); }
 .circuit { position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; }
-.circuit-toggle {
-  position:absolute; top:50%; right:0; transform:translateY(-50%);
-  width:44px; height:44px; padding:0; display:grid; place-items:center;
-  background:none; border:none; border-radius:50%; color:#f9cd4d; cursor:pointer;
-}
-.circuit-toggle svg { border:1px solid #9a852f; border-radius:50%; }
-.circuit-toggle:hover svg, .circuit-toggle:focus-visible svg { background:var(--volt); color:var(--panel); }
-.circuit-toggle:focus-visible { outline:2px solid var(--volt); outline-offset:-4px; }
-.circuit-toggle .play-icon, .circuit-toggle.paused .pause-icon { display:none; }
-.circuit-toggle.paused .play-icon { display:block; }
-.circuit-toggle.paused svg { background:var(--volt); color:var(--panel); }
-@media print { .circuit, .circuit-toggle { display:none; } }
+@media print { .circuit { display:none; } }
 
 .showcase { margin:0; position:relative; isolation:isolate; display:grid; align-items:end; min-width:0; background:#282923; }
 .showcase img { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 42%; }

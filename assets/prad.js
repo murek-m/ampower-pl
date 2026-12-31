@@ -1,12 +1,10 @@
 (() => {
   const panel = document.querySelector('.home-intro .hero-inner');
   const canvas = panel?.querySelector('canvas.circuit');
-  const toggle = panel?.querySelector('.circuit-toggle');
   const ctx = canvas?.getContext('2d');
-  if (!ctx || !toggle) return;
+  if (!ctx) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false;
   let visible = true;
   let frame = 0, last = 0, elapsed = 0;
   let wires = [], branches = [];
@@ -44,7 +42,8 @@
     const gap = (rect('.hero-ctas').bottom + sign.top)/2 - box.top;
     const bottom = box.bottom - sign.bottom;
     const y1 = h - bottom*.38, y2 = h - bottom*.83;
-    const turn = Math.min(w*.82, sign.right - box.left - 53);
+    const signatureEnd = rect('.signature span').right - box.left;
+    const turn = Math.min(w - 8, Math.max(w*.82, signatureEnd + 12));
     wires = [
       route([[w+3,t+.12*line],[w*.90,t+.12*line],[w*.90,top*.38],[w*.70,top*.38],
         [w*.70,top*.76],[w*.49,top*.76],[w*.49,top*.38],[w*.16,top*.38]]),
@@ -129,15 +128,9 @@
   function update() {
     cancelAnimationFrame(frame);
     last = 0;
-    if (!paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
-    toggle.classList.toggle('paused', paused);
-    const label = (paused ? 'Uruchom' : 'Wstrzymaj') + ' animację przepływu prądu';
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
+    if (visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
-  // Start automatyczny. Tylko przycisk zmienia ręczną pauzę.
-  toggle.addEventListener('click', () => { paused = !paused; update(); });
   document.addEventListener('visibilitychange', update);
   window.addEventListener('pageshow', () => { layout(); update(); });
   if ('IntersectionObserver' in window) {
@@ -152,7 +145,6 @@
   } else {
     window.addEventListener('resize', layout);
   }
-  toggle.hidden = false;
   canvas.hidden = false;
   layout();
   update();
